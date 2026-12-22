@@ -1,0 +1,1519 @@
+{
+  "games": [
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910117",
+      "slug": "nba-was-bos-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910118",
+      "slug": "nba-lac-cha-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910119",
+      "slug": "nba-phx-det-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910120",
+      "slug": "nba-gsw-ind-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910121",
+      "slug": "nba-cle-orl-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910122",
+      "slug": "nba-dal-bkn-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910123",
+      "slug": "nba-sas-tor-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910124",
+      "slug": "nba-uta-chi-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910125",
+      "slug": "nba-mia-mem-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910126",
+      "slug": "nba-nyk-nop-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910127",
+      "slug": "nba-sac-okc-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910128",
+      "slug": "nba-mil-hou-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-16",
+      "event": "401910129",
+      "slug": "nba-lal-min-2026-12-16",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-17",
+      "event": "401910130",
+      "slug": "nba-por-ind-2026-12-17",
+      "entry": 1797560568,
+      "remaining": 179.0,
+      "quote": 0.94,
+      "quotes": [
+        0.94,
+        0.06
+      ],
+      "quote_times": [
+        1797560460,
+        1797560460
+      ],
+      "side": "Trail Blazers",
+      "won": 1.0,
+      "resolved": 1797562422.30788,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-17",
+      "event": "401910131",
+      "slug": "nba-dal-phi-2026-12-17",
+      "entry": 1797560106,
+      "remaining": 170.0,
+      "quote": 0.77,
+      "quotes": [
+        0.23,
+        0.77
+      ],
+      "quote_times": [
+        1797560040,
+        1797560040
+      ],
+      "side": "76ers",
+      "won": 1.0,
+      "resolved": 1797562195.823014,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-17",
+      "event": "401910132",
+      "slug": "nba-atl-den-2026-12-17",
+      "entry": 1797567372,
+      "remaining": 176.0,
+      "quote": 0.87,
+      "quotes": [
+        0.87,
+        0.13
+      ],
+      "quote_times": [
+        1797567300,
+        1797567300
+      ],
+      "side": "Hawks",
+      "won": 1.0,
+      "resolved": 1797569258.148525,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910133",
+      "slug": "nba-okc-cha-2026-12-18",
+      "entry": 1797646191,
+      "remaining": 169.0,
+      "quote": 0.95,
+      "quotes": [
+        0.05,
+        0.95
+      ],
+      "quote_times": [
+        1797646080,
+        1797646080
+      ],
+      "side": "Hornets",
+      "won": 1.0,
+      "resolved": 1797648098.141332,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910135",
+      "slug": "nba-nyk-was-2026-12-18",
+      "entry": 1797646505,
+      "remaining": 179.0,
+      "quote": 0.815,
+      "quotes": [
+        0.185,
+        0.815
+      ],
+      "quote_times": [
+        1797646440,
+        1797646440
+      ],
+      "side": "Wizards",
+      "won": 1.0,
+      "resolved": 1797648704.133662,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910139",
+      "slug": "nba-gsw-tor-2026-12-18",
+      "entry": 1797647631,
+      "remaining": 179.0,
+      "quote": 0.67,
+      "quotes": [
+        0.33,
+        0.67
+      ],
+      "quote_times": [
+        1797647520,
+        1797647520
+      ],
+      "side": "Raptors",
+      "won": 1.0,
+      "resolved": 1797650033.148248,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910136",
+      "slug": "nba-uta-bos-2026-12-18",
+      "entry": 1797648319,
+      "remaining": 178.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.0005,
+        0.9995
+      ],
+      "quote_times": [
+        1797648240,
+        1797648240
+      ],
+      "side": "Celtics",
+      "won": 1.0,
+      "resolved": 1797650033.327705,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910137",
+      "slug": "nba-orl-bkn-2026-12-18",
+      "entry": 1797648927,
+      "remaining": 162.0,
+      "quote": 0.73,
+      "quotes": [
+        0.73,
+        0.27
+      ],
+      "quote_times": [
+        1797648840,
+        1797648840
+      ],
+      "side": "Magic",
+      "won": 1.0,
+      "resolved": 1797650942.13468,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910138",
+      "slug": "nba-cle-det-2026-12-18",
+      "entry": 1797648958,
+      "remaining": 180.0,
+      "quote": 0.9875,
+      "quotes": [
+        0.0125,
+        0.9875
+      ],
+      "quote_times": [
+        1797648840,
+        1797648840
+      ],
+      "side": "Pistons",
+      "won": 1.0,
+      "resolved": 1797650633.141128,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910134",
+      "slug": "nba-lac-mia-2026-12-18",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910140",
+      "slug": "nba-hou-mem-2026-12-18",
+      "entry": 1797650158,
+      "remaining": 161.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.9995,
+        0.0005
+      ],
+      "quote_times": [
+        1797650040,
+        1797650040
+      ],
+      "side": "Rockets",
+      "won": 1.0,
+      "resolved": 1797652004.249758,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910141",
+      "slug": "nba-phx-mil-2026-12-18",
+      "entry": 1797649860,
+      "remaining": 169.0,
+      "quote": 0.9975,
+      "quotes": [
+        0.9975,
+        0.0025
+      ],
+      "quote_times": [
+        1797649800,
+        1797649800
+      ],
+      "side": "Suns",
+      "won": 1.0,
+      "resolved": 1797652163.152811,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910142",
+      "slug": "nba-lal-min-2026-12-18",
+      "entry": 1797650815,
+      "remaining": 180.0,
+      "quote": 0.87,
+      "quotes": [
+        0.87,
+        0.13
+      ],
+      "quote_times": [
+        1797650700,
+        1797650700
+      ],
+      "side": "Lakers",
+      "won": 1.0,
+      "resolved": 1797652340.140766,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910143",
+      "slug": "nba-sac-nop-2026-12-18",
+      "entry": 1797650571,
+      "remaining": 163.0,
+      "quote": 0.9675,
+      "quotes": [
+        0.9675,
+        0.0325
+      ],
+      "quote_times": [
+        1797650460,
+        1797650460
+      ],
+      "side": "Kings",
+      "won": 1.0,
+      "resolved": 1797652340.274896,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-18",
+      "event": "401910144",
+      "slug": "nba-chi-sas-2026-12-18",
+      "entry": 1797650174,
+      "remaining": 159.0,
+      "quote": 0.53,
+      "quotes": [
+        0.47,
+        0.53
+      ],
+      "quote_times": [
+        1797650100,
+        1797650100
+      ],
+      "side": "Spurs",
+      "won": 0.0,
+      "resolved": 1797652454.265884,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-19",
+      "event": "401910145",
+      "slug": "nba-por-cha-2026-12-19",
+      "entry": 1797729257,
+      "remaining": 169.0,
+      "quote": 0.65,
+      "quotes": [
+        0.65,
+        0.35
+      ],
+      "quote_times": [
+        1797729180,
+        1797729180
+      ],
+      "side": "Trail Blazers",
+      "won": 1.0,
+      "resolved": 1797731972.448089,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-19",
+      "event": "401910146",
+      "slug": "nba-orl-atl-2026-12-19",
+      "entry": 1797733521,
+      "remaining": 169.0,
+      "quote": 0.915,
+      "quotes": [
+        0.085,
+        0.915
+      ],
+      "quote_times": [
+        1797733440,
+        1797733440
+      ],
+      "side": "Hawks",
+      "won": 1.0,
+      "resolved": 1797735218.137394,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-19",
+      "event": "401910147",
+      "slug": "nba-chi-dal-2026-12-19",
+      "entry": 1797736737,
+      "remaining": 160.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.0005,
+        0.9995
+      ],
+      "quote_times": [
+        1797736620,
+        1797736620
+      ],
+      "side": "Mavericks",
+      "won": 1.0,
+      "resolved": 1797738350.134348,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-19",
+      "event": "401910148",
+      "slug": "nba-lal-den-2026-12-19",
+      "entry": 1797740864,
+      "remaining": 172.0,
+      "quote": 0.52,
+      "quotes": [
+        0.48,
+        0.52
+      ],
+      "quote_times": [
+        1797740760,
+        1797740760
+      ],
+      "side": "Nuggets",
+      "won": 0.0,
+      "resolved": 1797742796.134203,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910149",
+      "slug": "nba-was-bkn-2026-12-20",
+      "entry": 1797805225,
+      "remaining": 171.0,
+      "quote": 0.79,
+      "quotes": [
+        0.21,
+        0.79
+      ],
+      "quote_times": [
+        1797805140,
+        1797805140
+      ],
+      "side": "Nets",
+      "won": 1.0,
+      "resolved": 1797807281.133639,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910150",
+      "slug": "nba-hou-tor-2026-12-20",
+      "entry": 1797806930,
+      "remaining": 171.0,
+      "quote": 0.77,
+      "quotes": [
+        0.77,
+        0.23
+      ],
+      "quote_times": [
+        1797806820,
+        1797806820
+      ],
+      "side": "Rockets",
+      "won": 0.0,
+      "resolved": 1797809204.132262,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910151",
+      "slug": "nba-phx-mem-2026-12-20",
+      "entry": 1797808246,
+      "remaining": 178.0,
+      "quote": 0.988,
+      "quotes": [
+        0.988,
+        0.012
+      ],
+      "quote_times": [
+        1797808140,
+        1797808140
+      ],
+      "side": "Suns",
+      "won": 1.0,
+      "resolved": 1797810245.139522,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910152",
+      "slug": "nba-uta-cle-2026-12-20",
+      "entry": 1797815942,
+      "remaining": 174.0,
+      "quote": 0.54,
+      "quotes": [
+        0.46,
+        0.54
+      ],
+      "quote_times": [
+        1797815880,
+        1797815880
+      ],
+      "side": "Cavaliers",
+      "won": 1.0,
+      "resolved": 1797818030.139893,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910153",
+      "slug": "nba-sac-mia-2026-12-20",
+      "entry": 1797815874,
+      "remaining": 180.0,
+      "quote": 0.9825,
+      "quotes": [
+        0.0175,
+        0.9825
+      ],
+      "quote_times": [
+        1797815760,
+        1797815760
+      ],
+      "side": "Heat",
+      "won": 1.0,
+      "resolved": 1797817611.97812,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910154",
+      "slug": "nba-okc-atl-2026-12-20",
+      "entry": 1797819625,
+      "remaining": 172.0,
+      "quote": 0.971,
+      "quotes": [
+        0.971,
+        0.029
+      ],
+      "quote_times": [
+        1797819540,
+        1797819540
+      ],
+      "side": "Thunder",
+      "won": 1.0,
+      "resolved": 1797821300.13288,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910155",
+      "slug": "nba-sas-nop-2026-12-20",
+      "entry": 1797819616,
+      "remaining": 176.0,
+      "quote": 0.9975,
+      "quotes": [
+        0.9975,
+        0.0025
+      ],
+      "quote_times": [
+        1797819540,
+        1797819540
+      ],
+      "side": "Spurs",
+      "won": 1.0,
+      "resolved": 1797821345.138363,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910156",
+      "slug": "nba-det-bos-2026-12-20",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910157",
+      "slug": "nba-gsw-mil-2026-12-20",
+      "entry": 1797823224,
+      "remaining": 168.0,
+      "quote": 0.986,
+      "quotes": [
+        0.986,
+        0.014
+      ],
+      "quote_times": [
+        1797823140,
+        1797823140
+      ],
+      "side": "Warriors",
+      "won": 1.0,
+      "resolved": 1797824816.136106,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-20",
+      "event": "401910158",
+      "slug": "nba-ind-lac-2026-12-20",
+      "entry": 1797830195,
+      "remaining": 174.0,
+      "quote": 0.86,
+      "quotes": [
+        0.86,
+        0.14
+      ],
+      "quote_times": [
+        1797830100,
+        1797830100
+      ],
+      "side": "Pacers",
+      "won": 1.0,
+      "resolved": 1797832790.35767,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910159",
+      "slug": "nba-phi-cha-2026-12-21",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910160",
+      "slug": "nba-nyk-cle-2026-12-21",
+      "entry": 1797905560,
+      "remaining": 178.0,
+      "quote": 0.9915,
+      "quotes": [
+        0.0085,
+        0.9915
+      ],
+      "quote_times": [
+        1797905460,
+        1797905460
+      ],
+      "side": "Cavaliers",
+      "won": 1.0,
+      "resolved": 1797907739.135625,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910161",
+      "slug": "nba-sac-orl-2026-12-21",
+      "entry": 1797906293,
+      "remaining": 170.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.0005,
+        0.9995
+      ],
+      "quote_times": [
+        1797906180,
+        1797906180
+      ],
+      "side": "Magic",
+      "won": 1.0,
+      "resolved": 1797907861.79473,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910162",
+      "slug": "nba-por-bkn-2026-12-21",
+      "entry": 1797908200,
+      "remaining": 172.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.0005,
+        0.9995
+      ],
+      "quote_times": [
+        1797908100,
+        1797908100
+      ],
+      "side": "Nets",
+      "won": 1.0,
+      "resolved": 1797909884.118062,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910163",
+      "slug": "nba-chi-mia-2026-12-21",
+      "entry": 1797908230,
+      "remaining": 177.0,
+      "quote": 0.7565,
+      "quotes": [
+        0.2435,
+        0.7565
+      ],
+      "quote_times": [
+        1797908160,
+        1797908160
+      ],
+      "side": "Heat",
+      "won": 1.0,
+      "resolved": 1797910373.119041,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910164",
+      "slug": "nba-phx-min-2026-12-21",
+      "entry": 1797909769,
+      "remaining": 167.0,
+      "quote": 0.79,
+      "quotes": [
+        0.21,
+        0.79
+      ],
+      "quote_times": [
+        1797909660,
+        1797909660
+      ],
+      "side": "Timberwolves",
+      "won": 0.0,
+      "resolved": 1797911774.118632,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910165",
+      "slug": "nba-mem-nop-2026-12-21",
+      "entry": 1797909340,
+      "remaining": 173.0,
+      "quote": 0.956,
+      "quotes": [
+        0.956,
+        0.045
+      ],
+      "quote_times": [
+        1797909240,
+        1797909240
+      ],
+      "side": "Grizzlies",
+      "won": 1.0,
+      "resolved": 1797911201.117586,
+      "fee": 0.05
+    },
+    {
+      "league": "nba",
+      "date": "2026-12-21",
+      "event": "401910166",
+      "slug": "nba-mil-sas-2026-12-21",
+      "entry": 1797909163,
+      "remaining": 178.0,
+      "quote": 0.997,
+      "quotes": [
+        0.003,
+        0.997
+      ],
+      "quote_times": [
+        1797909060,
+        1797909060
+      ],
+      "side": "Spurs",
+      "won": 1.0,
+      "resolved": 1797910910.221522,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-16",
+      "event": "401892942",
+      "slug": "nhl-nyr-phi-2026-12-16",
+      "entry": 1797476998,
+      "remaining": 110.0,
+      "quote": 0.9165,
+      "quotes": [
+        0.0835,
+        0.9165
+      ],
+      "quote_times": [
+        1797476880,
+        1797476880
+      ],
+      "side": "Flyers",
+      "won": 1.0,
+      "resolved": 1797478473.651857,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-16",
+      "event": "401892943",
+      "slug": "nhl-nyi-col-2026-12-16",
+      "entry": 1797482444,
+      "remaining": 118.0,
+      "quote": 0.882,
+      "quotes": [
+        0.118,
+        0.882
+      ],
+      "quote_times": [
+        1797482340,
+        1797482340
+      ],
+      "side": "Avalanche",
+      "won": 1.0,
+      "resolved": 1797484005.828076,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-16",
+      "event": "401892944",
+      "slug": "nhl-van-ana-2026-12-16",
+      "entry": 1797482602,
+      "remaining": 108.0,
+      "quote": 0.93,
+      "quotes": [
+        0.07,
+        0.93
+      ],
+      "quote_times": [
+        1797482520,
+        1797482520
+      ],
+      "side": "Ducks",
+      "won": 1.0,
+      "resolved": 1797484059.662047,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-16",
+      "event": "401892945",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892946",
+      "slug": "nhl-stl-bos-2026-12-17",
+      "entry": 1797560925,
+      "remaining": 113.0,
+      "quote": 0.9825,
+      "quotes": [
+        0.9825,
+        0.0175
+      ],
+      "quote_times": [
+        1797560820,
+        1797560820
+      ],
+      "side": "Blues",
+      "won": 1.0,
+      "resolved": 1797562358.154406,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892947",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892949",
+      "slug": "nhl-lak-pit-2026-12-17",
+      "entry": 1797561520,
+      "remaining": 115.0,
+      "quote": 0.5,
+      "quotes": [
+        0.5,
+        0.5
+      ],
+      "quote_times": [
+        1797561420,
+        1797561420
+      ],
+      "side": "Kings",
+      "won": 1.0,
+      "resolved": 1797563552.273177,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892950",
+      "slug": "nhl-det-wsh-2026-12-17",
+      "entry": 1797561315,
+      "remaining": 117.0,
+      "quote": 0.9985,
+      "quotes": [
+        0.9985,
+        0.0015
+      ],
+      "quote_times": [
+        1797561240,
+        1797561240
+      ],
+      "side": "Red Wings",
+      "won": 1.0,
+      "resolved": 1797562718.140291,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892951",
+      "slug": "nhl-sea-cbj-2026-12-17",
+      "entry": 1797560819,
+      "remaining": 108.0,
+      "quote": 0.92,
+      "quotes": [
+        0.08,
+        0.92
+      ],
+      "quote_times": [
+        1797560700,
+        1797560700
+      ],
+      "side": "Blue Jackets",
+      "won": 1.0,
+      "resolved": 1797562839.224387,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892948",
+      "slug": "nhl-tor-nj-2026-12-17",
+      "entry": 1797562862,
+      "remaining": 97.0,
+      "quote": 0.9965,
+      "quotes": [
+        0.0035,
+        0.9965
+      ],
+      "quote_times": [
+        1797562800,
+        1797562800
+      ],
+      "side": "Devils",
+      "won": 1.0,
+      "resolved": 1797564401.145301,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892952",
+      "slug": "nhl-dal-edm-2026-12-17",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-17",
+      "event": "401892953",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401891810",
+      "slug": "nhl-chi-ott-2026-12-18",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892955",
+      "slug": "nhl-nsh-nyr-2026-12-18",
+      "entry": 1797648063,
+      "remaining": 115.0,
+      "quote": 0.9995,
+      "quotes": [
+        0.9995,
+        0.0005
+      ],
+      "quote_times": [
+        1797648000,
+        1797648000
+      ],
+      "side": "Predators",
+      "won": 1.0,
+      "resolved": 1797649478.391175,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892956",
+      "slug": "nhl-det-phi-2026-12-18",
+      "entry": 1797647327,
+      "remaining": 120.0,
+      "quote": 0.9945,
+      "quotes": [
+        0.0055,
+        0.9945
+      ],
+      "quote_times": [
+        1797647220,
+        1797647220
+      ],
+      "side": "Flyers",
+      "won": 1.0,
+      "resolved": 1797648827.139043,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892957",
+      "slug": "nhl-sea-pit-2026-12-18",
+      "entry": 1797647794,
+      "remaining": 119.0,
+      "quote": 0.54,
+      "quotes": [
+        0.46,
+        0.54
+      ],
+      "quote_times": [
+        1797647700,
+        1797647700
+      ],
+      "side": "Penguins",
+      "won": 1.0,
+      "resolved": 1797649478.54615,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892954",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892958",
+      "slug": "nhl-ana-min-2026-12-18",
+      "entry": 1797651440,
+      "remaining": 97.0,
+      "quote": 0.915,
+      "quotes": [
+        0.085,
+        0.915
+      ],
+      "quote_times": [
+        1797651360,
+        1797651360
+      ],
+      "side": "Wild",
+      "won": 1.0,
+      "resolved": 1797653018.146219,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892959",
+      "slug": "nhl-car-col-2026-12-18",
+      "excluded": "missing game-clock trigger"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-18",
+      "event": "401892960",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892961",
+      "slug": "nhl-bos-nj-2026-12-19",
+      "entry": 1797709081,
+      "remaining": 97.0,
+      "quote": 0.996,
+      "quotes": [
+        0.004,
+        0.996
+      ],
+      "quote_times": [
+        1797709020,
+        1797709020
+      ],
+      "side": "New Jersey Devils",
+      "won": 1.0,
+      "resolved": 1797710559.130485,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892962",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892963",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892964",
+      "slug": "nhl-tb-tor-2026-12-19",
+      "entry": 1797734733,
+      "remaining": 104.0,
+      "quote": 0.997,
+      "quotes": [
+        0.997,
+        0.003
+      ],
+      "quote_times": [
+        1797734640,
+        1797734640
+      ],
+      "side": "Tampa Bay Lightning",
+      "won": 1.0,
+      "resolved": 1797736183.243384,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892965",
+      "slug": "nhl-stl-wsh-2026-12-19",
+      "entry": 1797733900,
+      "remaining": 107.0,
+      "quote": 0.88,
+      "quotes": [
+        0.88,
+        0.12
+      ],
+      "quote_times": [
+        1797733800,
+        1797733800
+      ],
+      "side": "St. Louis Blues",
+      "won": 1.0,
+      "resolved": 1797735393.567098,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892966",
+      "slug": "nhl-lak-cbj-2026-12-19",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892967",
+      "excluded": "unmatched slug"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892968",
+      "slug": "nhl-dal-wpg-2026-12-19",
+      "entry": 1797734534,
+      "remaining": 106.0,
+      "quote": 0.89,
+      "quotes": [
+        0.11,
+        0.89
+      ],
+      "quote_times": [
+        1797734460,
+        1797734460
+      ],
+      "side": "Winnipeg Jets",
+      "won": 1.0,
+      "resolved": 1797735995.435766,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-19",
+      "event": "401892969",
+      "slug": "nhl-sj-van-2026-12-19",
+      "entry": 1797745516,
+      "remaining": 116.0,
+      "quote": 0.945,
+      "quotes": [
+        0.945,
+        0.055
+      ],
+      "quote_times": [
+        1797745440,
+        1797745440
+      ],
+      "side": "San Jose Sharks",
+      "won": 1.0,
+      "resolved": 1797746920.983974,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401891811",
+      "slug": "nhl-ott-chi-2026-12-20",
+      "excluded": "missing game-clock trigger"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892970",
+      "slug": "nhl-phi-bos-2026-12-20",
+      "excluded": "missing recent completed price bucket"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892971",
+      "slug": "nhl-tb-det-2026-12-20",
+      "entry": 1797813531,
+      "remaining": 113.0,
+      "quote": 0.9885,
+      "quotes": [
+        0.0115,
+        0.9885
+      ],
+      "quote_times": [
+        1797813420,
+        1797813420
+      ],
+      "side": "Detroit Red Wings",
+      "won": 1.0,
+      "resolved": 1797815024.13537,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892973",
+      "slug": "nhl-dal-wpg-2026-12-20",
+      "entry": 1797813358,
+      "remaining": 112.0,
+      "quote": 0.986,
+      "quotes": [
+        0.986,
+        0.014
+      ],
+      "quote_times": [
+        1797813240,
+        1797813240
+      ],
+      "side": "Dallas Stars",
+      "won": 1.0,
+      "resolved": 1797814850.143755,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892972",
+      "slug": "nhl-lak-buf-2026-12-20",
+      "entry": 1797816756,
+      "remaining": 120.0,
+      "quote": 0.905,
+      "quotes": [
+        0.095,
+        0.905
+      ],
+      "quote_times": [
+        1797816660,
+        1797816660
+      ],
+      "side": "Buffalo Sabres",
+      "won": 1.0,
+      "resolved": 1797818621.134572,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892974",
+      "slug": "nhl-nsh-nj-2026-12-20",
+      "entry": 1797820445,
+      "remaining": 116.0,
+      "quote": 0.87,
+      "quotes": [
+        0.87,
+        0.13
+      ],
+      "quote_times": [
+        1797820380,
+        1797820380
+      ],
+      "side": "Nashville Predators",
+      "won": 1.0,
+      "resolved": 1797822092.161775,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892975",
+      "slug": "nhl-nyr-nyi-2026-12-20",
+      "entry": 1797820675,
+      "remaining": 116.0,
+      "quote": 0.91,
+      "quotes": [
+        0.09,
+        0.91
+      ],
+      "quote_times": [
+        1797820560,
+        1797820560
+      ],
+      "side": "New York Islanders",
+      "won": 1.0,
+      "resolved": 1797822532.729321,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892976",
+      "slug": "nhl-ana-edm-2026-12-20",
+      "entry": 1797820743,
+      "remaining": 120.0,
+      "quote": 0.9855,
+      "quotes": [
+        0.0145,
+        0.9855
+      ],
+      "quote_times": [
+        1797820680,
+        1797820680
+      ],
+      "side": "Edmonton Oilers",
+      "won": 1.0,
+      "resolved": 1797822532.570115,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-20",
+      "event": "401892977",
+      "slug": "nhl-sea-col-2026-12-20",
+      "excluded": "missing game-clock trigger"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-21",
+      "event": "401892978",
+      "slug": "nhl-wsh-tor-2026-12-21",
+      "excluded": "missing game-clock trigger"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-21",
+      "event": "401892979",
+      "slug": "nhl-stl-fla-2026-12-21",
+      "entry": 1797907463,
+      "remaining": 94.0,
+      "quote": 0.825,
+      "quotes": [
+        0.825,
+        0.175
+      ],
+      "quote_times": [
+        1797907380,
+        1797907380
+      ],
+      "side": "St. Louis Blues",
+      "won": 1.0,
+      "resolved": 1797908878.726886,
+      "fee": 0.05
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-21",
+      "event": "401892980",
+      "slug": "nhl-cbj-phi-2026-12-21",
+      "excluded": "missing game-clock trigger"
+    },
+    {
+      "league": "nhl",
+      "date": "2026-12-21",
+      "event": "401892981",
+      "excluded": "unmatched slug"
+    }
+  ],
+  "results": [
+    {
+      "league": "nba",
+      "threshold": 0.75,
+      "train": 3,
+      "test": 25,
+      "wins": 23.0,
+      "one_share_pnl": -0.5765,
+      "probability_adjustment": 0.018260869565217393,
+      "kelly_trades": 14,
+      "kelly_pnl": 3.6912
+    },
+    {
+      "league": "nba",
+      "threshold": 0.8,
+      "train": 2,
+      "test": 21,
+      "wins": 21.0,
+      "one_share_pnl": 0.6035,
+      "probability_adjustment": 0.008636363636363638,
+      "kelly_trades": 0,
+      "kelly_pnl": 0
+    },
+    {
+      "league": "nba",
+      "threshold": 0.85,
+      "train": 2,
+      "test": 20,
+      "wins": 20.0,
+      "one_share_pnl": 0.4357,
+      "probability_adjustment": 0.008636363636363638,
+      "kelly_trades": 0,
+      "kelly_pnl": 0
+    },
+    {
+      "league": "nhl",
+      "threshold": 0.75,
+      "train": 7,
+      "test": 15,
+      "wins": 15.0,
+      "one_share_pnl": 0.7548,
+      "probability_adjustment": 0.013851851851851844,
+      "kelly_trades": 6,
+      "kelly_pnl": 0.6898
+    },
+    {
+      "league": "nhl",
+      "threshold": 0.8,
+      "train": 7,
+      "test": 15,
+      "wins": 15.0,
+      "one_share_pnl": 0.7548,
+      "probability_adjustment": 0.013851851851851844,
+      "kelly_trades": 6,
+      "kelly_pnl": 0.6898
+    },
+    {
+      "league": "nhl",
+      "threshold": 0.85,
+      "train": 7,
+      "test": 14,
+      "wins": 14.0,
+      "one_share_pnl": 0.5966,
+      "probability_adjustment": 0.013851851851851844,
+      "kelly_trades": 6,
+      "kelly_pnl": 0.6898
+    }
+  ]
+}

@@ -1,0 +1,2285 @@
+{
+  "run_id": "20261209T134813-351800",
+  "created": 1796824096.6634116,
+  "duration_seconds": 3.537113904953003,
+  "config": {
+    "assets": [
+      "japan225",
+      "natgas"
+    ],
+    "port": 8766,
+    "sample_seconds": 5,
+    "decision_offset_seconds": 300,
+    "decision_grace_seconds": 30,
+    "quote_max_age_seconds": 120,
+    "live_book_max_age_seconds": 20,
+    "max_spread": 0.12,
+    "min_train": 32,
+    "min_validation": 16,
+    "min_test": 16,
+    "kelly_fraction": 0.25,
+    "stake_cap": 0.01,
+    "min_edge": 0.03,
+    "probability_haircut": 0.03,
+    "slippage_per_share": 0.005,
+    "historical_ask_addon": 0.02,
+    "initial_bankroll_per_asset": 1000,
+    "backfill_days": 7,
+    "max_markets_per_asset": 300,
+    "job_timeout_seconds": 900
+  },
+  "code_sha256": "1976c1ff519f5748e53b25825590a86d82077044a92de6d58a5a7b6e7673e605",
+  "dataset_sha256": "43de17314c518cc521585a7f49b74163dd8f35be9a11d426c0a0e0e597f728c8",
+  "synthetic": false,
+  "results": {
+    "japan225": {
+      "asset": "japan225",
+      "eligible": 76,
+      "excluded": {},
+      "model_version": "odds-experts-v1",
+      "data_mode": "real_public_data_historical_reconstruction",
+      "limitations": [
+        "No raw Chainlink intrawindow reports; models use contract-price information.",
+        "Historical bucket availability is assumed at timestamp + resolution; original receipt times are absent.",
+        "NATGAS contract rolls are unverified; live paper bets on NATGAS are blocked.",
+        "Historical price observations are not executable asks. Profit scenarios are illustrative."
+      ],
+      "status": "evaluated",
+      "splits": {
+        "train": 38,
+        "validation": 16,
+        "test": 22,
+        "purged_for_late_resolution": 0,
+        "test_start": 1796708100,
+        "test_end": 1796796900
+      },
+      "weights": {
+        "trend": 0.3674412137622777,
+        "reversion": 0.3674412137622777,
+        "markov": 0.26511757247544465
+      },
+      "transition_matrix": [
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        [
+          0.002012072434607646,
+          0.9959758551307847,
+          0.002012072434607646
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      ],
+      "transition_counts": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          495.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "regime_counts": {
+        "bearish": 12,
+        "neutral": 10
+      },
+      "metrics": {
+        "coin_flip": {
+          "n": 22,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "accuracy": 0.6363636363636364,
+          "calibration": [
+            {
+              "bin": 5,
+              "n": 22,
+              "predicted": 0.5,
+              "observed": 0.6363636363636364
+            }
+          ],
+          "ece": 0.13636363636363635
+        },
+        "frequency": {
+          "n": 22,
+          "brier": 0.26613636363636367,
+          "log_loss": 0.7255365342315349,
+          "accuracy": 0.36363636363636365,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 22,
+              "predicted": 0.45,
+              "observed": 0.6363636363636364
+            }
+          ],
+          "ece": 0.18636363636363634
+        },
+        "market": {
+          "n": 22,
+          "brier": 0.24957045454545454,
+          "log_loss": 0.6922880618461724,
+          "accuracy": 0.5454545454545454,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 12,
+              "predicted": 0.495,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.505,
+              "observed": 0.7
+            }
+          ],
+          "ece": 0.1368181818181818
+        },
+        "trend": {
+          "n": 22,
+          "brier": 0.26196012339309044,
+          "log_loss": 0.717869988282645,
+          "accuracy": 0.5454545454545454,
+          "calibration": [
+            {
+              "bin": 3,
+              "n": 12,
+              "predicted": 0.3830769230769231,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.5371428571428571,
+              "observed": 0.7
+            }
+          ],
+          "ece": 0.18325674325674327
+        },
+        "reversion": {
+          "n": 22,
+          "brier": 0.26196012339309044,
+          "log_loss": 0.717869988282645,
+          "accuracy": 0.5454545454545454,
+          "calibration": [
+            {
+              "bin": 3,
+              "n": 12,
+              "predicted": 0.3830769230769231,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.5371428571428571,
+              "observed": 0.7
+            }
+          ],
+          "ece": 0.18325674325674327
+        },
+        "markov": {
+          "n": 22,
+          "brier": 0.2670189331573087,
+          "log_loss": 0.7273203661743496,
+          "accuracy": 0.36363636363636365,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 22,
+              "predicted": 0.44764698505903444,
+              "observed": 0.6363636363636364
+            }
+          ],
+          "ece": 0.18871665130460194
+        },
+        "ensemble": {
+          "n": 22,
+          "brier": 0.2621489117362056,
+          "log_loss": 0.7179132347067292,
+          "accuracy": 0.5454545454545454,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 12,
+              "predicted": 0.40019558116420945,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.5134159287894211,
+              "observed": 0.7
+            }
+          ],
+          "ece": 0.18470426082433067
+        }
+      },
+      "uncertainty": {
+        "days": 2,
+        "interval": null,
+        "reason": "Fewer than five daily blocks; uncertainty estimate withheld"
+      },
+      "scenarios": [
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.01,
+          "trades": 12,
+          "net_pnl": -24.558776920020364,
+          "ending_equity": 975.4412230799796,
+          "max_drawdown": 0.03062519672389752,
+          "hit_rate": 0.4166666666666667,
+          "equity": [
+            {
+              "t": 1796708700,
+              "equity": 990.0
+            },
+            {
+              "t": 1796709600,
+              "equity": 980.1
+            },
+            {
+              "t": 1796710500,
+              "equity": 970.299
+            },
+            {
+              "t": 1796782500,
+              "equity": 979.166467955659
+            },
+            {
+              "t": 1796783400,
+              "equity": 988.1149748363757
+            },
+            {
+              "t": 1796789700,
+              "equity": 997.145261248985
+            },
+            {
+              "t": 1796790600,
+              "equity": 1006.258074568655
+            },
+            {
+              "t": 1796791500,
+              "equity": 996.1954938229685
+            },
+            {
+              "t": 1796792400,
+              "equity": 1005.2996273107358
+            },
+            {
+              "t": 1796793300,
+              "equity": 995.2466310376284
+            },
+            {
+              "t": 1796795100,
+              "equity": 985.2941647272521
+            },
+            {
+              "t": 1796796900,
+              "equity": 975.4412230799796
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "japan225-updown-15m-1796707800",
+              "decision": 1796708100,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 19.138902498775106,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796708700",
+              "decision": 1796709000,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 18.947513473787357,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796709600",
+              "decision": 1796709900,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.801,
+              "stake": 9.801,
+              "shares": 18.758038339049484,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796781600",
+              "decision": 1796781900,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.867467955658988,
+              "stake": 9.70299,
+              "shares": 18.570457955658988,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796782500",
+              "decision": 1796782800,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.948506880716767,
+              "stake": 9.79166467955659,
+              "shares": 18.740171560273357,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796788800",
+              "decision": 1796789100,
+              "side": "Down",
+              "won": true,
+              "pnl": 9.030286412609257,
+              "stake": 9.881149748363757,
+              "shares": 18.911436160973015,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796789700",
+              "decision": 1796790000,
+              "side": "Down",
+              "won": true,
+              "pnl": 9.112813319670108,
+              "stake": 9.97145261248985,
+              "shares": 19.08426593215996,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796790600",
+              "decision": 1796790900,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.062580745686551,
+              "stake": 10.062580745686551,
+              "shares": 19.258675177774663,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Down",
+              "won": true,
+              "pnl": 9.104133487767228,
+              "stake": 9.961954938229685,
+              "shares": 19.066088425996913,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796792400",
+              "decision": 1796792700,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.052996273107357,
+              "stake": 10.052996273107357,
+              "shares": 19.240331549155126,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796794200",
+              "decision": 1796794500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.952466310376284,
+              "stake": 9.952466310376284,
+              "shares": 19.047928233663573,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796796000",
+              "decision": 1796796300,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.852941647272521,
+              "stake": 9.852941647272521,
+              "shares": 18.857448951326937,
+              "cost_per_share": 0.5224960000000001,
+              "fee_per_share": 0.0024960000000000004,
+              "execution_price": 0.52,
+              "full_kelly": 0.0990743927501977,
+              "fraction": 0.01,
+              "edge": 0.0473084188357904,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.02,
+          "trades": 12,
+          "net_pnl": -26.293773046310434,
+          "ending_equity": 973.7062269536896,
+          "max_drawdown": 0.030970283514085928,
+          "hit_rate": 0.4166666666666667,
+          "equity": [
+            {
+              "t": 1796708700,
+              "equity": 990.0
+            },
+            {
+              "t": 1796709600,
+              "equity": 980.1
+            },
+            {
+              "t": 1796710500,
+              "equity": 970.299
+            },
+            {
+              "t": 1796782500,
+              "equity": 978.8178954403173
+            },
+            {
+              "t": 1796783400,
+              "equity": 987.411583887247
+            },
+            {
+              "t": 1796789700,
+              "equity": 996.0807219979671
+            },
+            {
+              "t": 1796790600,
+              "equity": 1004.8259721948821
+            },
+            {
+              "t": 1796791500,
+              "equity": 994.7777124729332
+            },
+            {
+              "t": 1796792400,
+              "equity": 1003.5115226890779
+            },
+            {
+              "t": 1796793300,
+              "equity": 993.4764074621871
+            },
+            {
+              "t": 1796795100,
+              "equity": 983.5416433875653
+            },
+            {
+              "t": 1796796900,
+              "equity": 973.7062269536896
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "japan225-updown-15m-1796707800",
+              "decision": 1796708100,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 18.779660125711043,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796708700",
+              "decision": 1796709000,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 18.591863524453935,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796709600",
+              "decision": 1796709900,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.801,
+              "stake": 9.801,
+              "shares": 18.405944889209394,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796781600",
+              "decision": 1796781900,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.518895440317298,
+              "stake": 9.70299,
+              "shares": 18.221885440317298,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796782500",
+              "decision": 1796782800,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.593688446929756,
+              "stake": 9.788178954403174,
+              "shares": 18.38186740133293,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796788800",
+              "decision": 1796789100,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.669138110720048,
+              "stake": 9.87411583887247,
+              "shares": 18.54325394959252,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796789700",
+              "decision": 1796790000,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.74525019691502,
+              "stake": 9.960807219979671,
+              "shares": 18.70605741689469,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796790600",
+              "decision": 1796790900,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.04825972194882,
+              "stake": 10.04825972194882,
+              "shares": 18.87029024330706,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.733810216144656,
+              "stake": 9.947777124729333,
+              "shares": 18.68158734087399,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796792400",
+              "decision": 1796792700,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.03511522689078,
+              "stake": 10.03511522689078,
+              "shares": 18.84560532833565,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796794200",
+              "decision": 1796794500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.93476407462187,
+              "stake": 9.93476407462187,
+              "shares": 18.65714927505229,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796796000",
+              "decision": 1796796300,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.835416433875652,
+              "stake": 9.835416433875652,
+              "shares": 18.47057778230177,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.05,
+          "trades": 0,
+          "net_pnl": 0,
+          "ending_equity": 1000,
+          "max_drawdown": 0.0,
+          "hit_rate": null,
+          "equity": [],
+          "trade_log": [],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_flat",
+          "ask_addon": 0.02,
+          "trades": 12,
+          "net_pnl": -26.293773046310434,
+          "ending_equity": 973.7062269536896,
+          "max_drawdown": 0.030970283514085928,
+          "hit_rate": 0.4166666666666667,
+          "equity": [
+            {
+              "t": 1796708700,
+              "equity": 990.0
+            },
+            {
+              "t": 1796709600,
+              "equity": 980.1
+            },
+            {
+              "t": 1796710500,
+              "equity": 970.299
+            },
+            {
+              "t": 1796782500,
+              "equity": 978.8178954403173
+            },
+            {
+              "t": 1796783400,
+              "equity": 987.411583887247
+            },
+            {
+              "t": 1796789700,
+              "equity": 996.0807219979671
+            },
+            {
+              "t": 1796790600,
+              "equity": 1004.8259721948821
+            },
+            {
+              "t": 1796791500,
+              "equity": 994.7777124729332
+            },
+            {
+              "t": 1796792400,
+              "equity": 1003.5115226890779
+            },
+            {
+              "t": 1796793300,
+              "equity": 993.4764074621871
+            },
+            {
+              "t": 1796795100,
+              "equity": 983.5416433875653
+            },
+            {
+              "t": 1796796900,
+              "equity": 973.7062269536896
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "japan225-updown-15m-1796707800",
+              "decision": 1796708100,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 18.779660125711043,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796708700",
+              "decision": 1796709000,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 18.591863524453935,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796709600",
+              "decision": 1796709900,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.801,
+              "stake": 9.801,
+              "shares": 18.405944889209394,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796781600",
+              "decision": 1796781900,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.518895440317298,
+              "stake": 9.70299,
+              "shares": 18.221885440317298,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796782500",
+              "decision": 1796782800,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.593688446929756,
+              "stake": 9.788178954403174,
+              "shares": 18.38186740133293,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796788800",
+              "decision": 1796789100,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.669138110720048,
+              "stake": 9.87411583887247,
+              "shares": 18.54325394959252,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796789700",
+              "decision": 1796790000,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.74525019691502,
+              "stake": 9.960807219979671,
+              "shares": 18.70605741689469,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796790600",
+              "decision": 1796790900,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.04825972194882,
+              "stake": 10.04825972194882,
+              "shares": 18.87029024330706,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Down",
+              "won": true,
+              "pnl": 8.733810216144656,
+              "stake": 9.947777124729333,
+              "shares": 18.68158734087399,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796792400",
+              "decision": 1796792700,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.03511522689078,
+              "stake": 10.03511522689078,
+              "shares": 18.84560532833565,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796794200",
+              "decision": 1796794500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.93476407462187,
+              "stake": 9.93476407462187,
+              "shares": 18.65714927505229,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            },
+            {
+              "slug": "japan225-updown-15m-1796796000",
+              "decision": 1796796300,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.835416433875652,
+              "stake": 9.835416433875652,
+              "shares": 18.47057778230177,
+              "cost_per_share": 0.532491,
+              "fee_per_share": 0.0024909999999999997,
+              "execution_price": 0.53,
+              "full_kelly": 0.07981326313673197,
+              "fraction": 0.01,
+              "edge": 0.037313418835790424,
+              "p_conservative": 0.5698044188357905,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        }
+      ],
+      "no_bet": {
+        "net_pnl": 0,
+        "trades": 0
+      },
+      "evidence": "No verified executable edge established",
+      "walk_forward": {
+        "n": 22,
+        "ensemble": {
+          "n": 22,
+          "brier": 0.2506109529430571,
+          "log_loss": 0.6946273687283847,
+          "accuracy": 0.5909090909090909,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 11,
+              "predicted": 0.4460306873103866,
+              "observed": 0.5454545454545454
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.5435944048111008,
+              "observed": 0.7
+            },
+            {
+              "bin": 6,
+              "n": 1,
+              "predicted": 0.60889851266186,
+              "observed": 1
+            }
+          ],
+          "ece": 0.13858272176422176
+        },
+        "market": {
+          "n": 22,
+          "brier": 0.24957045454545454,
+          "log_loss": 0.6922880618461724,
+          "accuracy": 0.5454545454545454,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 12,
+              "predicted": 0.495,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 5,
+              "n": 10,
+              "predicted": 0.505,
+              "observed": 0.7
+            }
+          ],
+          "ece": 0.1368181818181818
+        }
+      }
+    },
+    "natgas": {
+      "asset": "natgas",
+      "eligible": 331,
+      "excluded": {
+        "unresolved_or_split": 1
+      },
+      "model_version": "odds-experts-v1",
+      "data_mode": "real_public_data_historical_reconstruction",
+      "limitations": [
+        "No raw Chainlink intrawindow reports; models use contract-price information.",
+        "Historical bucket availability is assumed at timestamp + resolution; original receipt times are absent.",
+        "NATGAS contract rolls are unverified; live paper bets on NATGAS are blocked.",
+        "Historical price observations are not executable asks. Profit scenarios are illustrative."
+      ],
+      "status": "evaluated",
+      "splits": {
+        "train": 134,
+        "validation": 66,
+        "test": 100,
+        "purged_for_late_resolution": 31,
+        "test_start": 1796727900,
+        "test_end": 1796822100
+      },
+      "weights": {
+        "trend": 0.34403404102543866,
+        "reversion": 0.35327547755127575,
+        "markov": 0.3026904814232857
+      },
+      "transition_matrix": [
+        [
+          0.830110497237569,
+          0.09530386740331492,
+          0.07458563535911603
+        ],
+        [
+          0.32599118942731276,
+          0.3303964757709251,
+          0.3436123348017621
+        ],
+        [
+          0.09056122448979592,
+          0.10204081632653061,
+          0.8073979591836735
+        ]
+      ],
+      "transition_counts": [
+        [
+          601.0,
+          69.0,
+          54.0
+        ],
+        [
+          74.0,
+          75.0,
+          78.0
+        ],
+        [
+          71.0,
+          80.0,
+          633.0
+        ]
+      ],
+      "regime_counts": {
+        "bearish": 46,
+        "neutral": 25,
+        "bullish": 29
+      },
+      "metrics": {
+        "coin_flip": {
+          "n": 100,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "accuracy": 0.49,
+          "calibration": [
+            {
+              "bin": 5,
+              "n": 100,
+              "predicted": 0.5,
+              "observed": 0.49
+            }
+          ],
+          "ece": 0.010000000000000009
+        },
+        "frequency": {
+          "n": 100,
+          "brier": 0.25020112456747406,
+          "log_loss": 0.6935494625940022,
+          "accuracy": 0.49,
+          "calibration": [
+            {
+              "bin": 5,
+              "n": 100,
+              "predicted": 0.5073529411764706,
+              "observed": 0.49
+            }
+          ],
+          "ece": 0.01735294117647057
+        },
+        "market": {
+          "n": 100,
+          "brier": 0.18590775,
+          "log_loss": 0.548162101844065,
+          "accuracy": 0.69,
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 4,
+              "predicted": 0.08,
+              "observed": 0
+            },
+            {
+              "bin": 1,
+              "n": 8,
+              "predicted": 0.15437499999999998,
+              "observed": 0.25
+            },
+            {
+              "bin": 2,
+              "n": 15,
+              "predicted": 0.25033333333333335,
+              "observed": 0.26666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 16,
+              "predicted": 0.359375,
+              "observed": 0.25
+            },
+            {
+              "bin": 4,
+              "n": 15,
+              "predicted": 0.43866666666666665,
+              "observed": 0.6
+            },
+            {
+              "bin": 5,
+              "n": 12,
+              "predicted": 0.5429166666666667,
+              "observed": 0.4166666666666667
+            },
+            {
+              "bin": 6,
+              "n": 9,
+              "predicted": 0.6516666666666667,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 7,
+              "n": 9,
+              "predicted": 0.7455555555555555,
+              "observed": 0.8888888888888888
+            },
+            {
+              "bin": 8,
+              "n": 7,
+              "predicted": 0.8428571428571429,
+              "observed": 0.8571428571428571
+            },
+            {
+              "bin": 9,
+              "n": 5,
+              "predicted": 0.921,
+              "observed": 1
+            }
+          ],
+          "ece": 0.08934999999999998
+        },
+        "trend": {
+          "n": 100,
+          "brier": 0.19105184644084597,
+          "log_loss": 0.5766208724662184,
+          "accuracy": 0.76,
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 13,
+              "predicted": 0.0548494983277592,
+              "observed": 0.15384615384615385
+            },
+            {
+              "bin": 1,
+              "n": 6,
+              "predicted": 0.15444444444444444,
+              "observed": 0.3333333333333333
+            },
+            {
+              "bin": 3,
+              "n": 15,
+              "predicted": 0.36744444444444446,
+              "observed": 0.2
+            },
+            {
+              "bin": 4,
+              "n": 17,
+              "predicted": 0.47997899159663865,
+              "observed": 0.29411764705882354
+            },
+            {
+              "bin": 5,
+              "n": 31,
+              "predicted": 0.5275321212460431,
+              "observed": 0.6451612903225806
+            },
+            {
+              "bin": 8,
+              "n": 5,
+              "predicted": 0.8717777777777778,
+              "observed": 1
+            },
+            {
+              "bin": 9,
+              "n": 13,
+              "predicted": 0.9862876254180603,
+              "observed": 0.9230769230769231
+            }
+          ],
+          "ece": 0.13140953861800544
+        },
+        "reversion": {
+          "n": 100,
+          "brier": 0.21101006508273903,
+          "log_loss": 0.6099837123304975,
+          "accuracy": 0.67,
+          "calibration": [
+            {
+              "bin": 1,
+              "n": 25,
+              "predicted": 0.17863439260761776,
+              "observed": 0.28
+            },
+            {
+              "bin": 2,
+              "n": 14,
+              "predicted": 0.20945812807881772,
+              "observed": 0.2857142857142857
+            },
+            {
+              "bin": 4,
+              "n": 19,
+              "predicted": 0.4779460847240051,
+              "observed": 0.47368421052631576
+            },
+            {
+              "bin": 6,
+              "n": 24,
+              "predicted": 0.6431327203927824,
+              "observed": 0.5833333333333334
+            },
+            {
+              "bin": 7,
+              "n": 16,
+              "predicted": 0.7079300356506238,
+              "observed": 0.8125
+            },
+            {
+              "bin": 9,
+              "n": 2,
+              "predicted": 0.9146153846153846,
+              "observed": 1
+            }
+          ],
+          "ece": 0.06961775951248231
+        },
+        "markov": {
+          "n": 100,
+          "brier": 0.24194866206963223,
+          "log_loss": 0.6770262220607343,
+          "accuracy": 0.74,
+          "calibration": [
+            {
+              "bin": 4,
+              "n": 65,
+              "predicted": 0.47043209383504986,
+              "observed": 0.3076923076923077
+            },
+            {
+              "bin": 5,
+              "n": 35,
+              "predicted": 0.5055869678119145,
+              "observed": 0.8285714285714286
+            }
+          ],
+          "ece": 0.21882542225861237
+        },
+        "ensemble": {
+          "n": 100,
+          "brier": 0.19754648095356614,
+          "log_loss": 0.5809930509561912,
+          "accuracy": 0.69,
+          "calibration": [
+            {
+              "bin": 2,
+              "n": 18,
+              "predicted": 0.23451157288059657,
+              "observed": 0.16666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 22,
+              "predicted": 0.3632325258996993,
+              "observed": 0.4090909090909091
+            },
+            {
+              "bin": 4,
+              "n": 20,
+              "predicted": 0.472848796365211,
+              "observed": 0.4
+            },
+            {
+              "bin": 5,
+              "n": 20,
+              "predicted": 0.5600434287586934,
+              "observed": 0.55
+            },
+            {
+              "bin": 6,
+              "n": 5,
+              "predicted": 0.6581680113682391,
+              "observed": 0.8
+            },
+            {
+              "bin": 7,
+              "n": 13,
+              "predicted": 0.7342258421169521,
+              "observed": 0.9230769230769231
+            },
+            {
+              "bin": 8,
+              "n": 2,
+              "predicted": 0.8163673000346628,
+              "observed": 1
+            }
+          ],
+          "ece": 0.07419426640104543
+        }
+      },
+      "uncertainty": {
+        "days": 2,
+        "interval": null,
+        "reason": "Fewer than five daily blocks; uncertainty estimate withheld"
+      },
+      "scenarios": [
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.01,
+          "trades": 10,
+          "net_pnl": 20.294336431864735,
+          "ending_equity": 1020.2943364318647,
+          "max_drawdown": 0.01990000000000003,
+          "hit_rate": 0.4,
+          "equity": [
+            {
+              "t": 1796741100,
+              "equity": 990.0
+            },
+            {
+              "t": 1796748300,
+              "equity": 980.1
+            },
+            {
+              "t": 1796758200,
+              "equity": 999.8013343597894
+            },
+            {
+              "t": 1796777100,
+              "equity": 989.8033210161915
+            },
+            {
+              "t": 1796780700,
+              "equity": 1009.256470234409
+            },
+            {
+              "t": 1796787000,
+              "equity": 999.1639055320649
+            },
+            {
+              "t": 1796792400,
+              "equity": 1016.3738897452104
+            },
+            {
+              "t": 1796797800,
+              "equity": 1041.0104442728953
+            },
+            {
+              "t": 1796802300,
+              "equity": 1030.6003398301664
+            },
+            {
+              "t": 1796805900,
+              "equity": 1020.2943364318647
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "natgas-updown-15m-1796740200",
+              "decision": 1796740500,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 34.23965705559493,
+              "cost_per_share": 0.292059,
+              "fee_per_share": 0.002059,
+              "execution_price": 0.29000000000000004,
+              "full_kelly": 0.10030363425069573,
+              "fraction": 0.01,
+              "edge": 0.07100905513507177,
+              "p_conservative": 0.3630680551350718,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796747400",
+              "decision": 1796747700,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 33.32438511881069,
+              "cost_per_share": 0.29707975000000003,
+              "fee_per_share": 0.00207975,
+              "execution_price": 0.29500000000000004,
+              "full_kelly": 0.1152944601187636,
+              "fraction": 0.01,
+              "edge": 0.08104281073029634,
+              "p_conservative": 0.3781225607302964,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796757300",
+              "decision": 1796757600,
+              "side": "Down",
+              "won": true,
+              "pnl": 19.701334359789406,
+              "stake": 9.801,
+              "shares": 29.50233435978941,
+              "cost_per_share": 0.33221100000000003,
+              "fee_per_share": 0.002211,
+              "execution_price": 0.33,
+              "full_kelly": 0.08985808863339574,
+              "fraction": 0.01,
+              "edge": 0.0600062431504067,
+              "p_conservative": 0.39221724315040674,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796776200",
+              "decision": 1796776500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.998013343597894,
+              "stake": 9.998013343597894,
+              "shares": 28.79116668026713,
+              "cost_per_share": 0.34725975000000003,
+              "fee_per_share": 0.0022597500000000005,
+              "execution_price": 0.34500000000000003,
+              "full_kelly": 0.06536735768898072,
+              "fraction": 0.01,
+              "edge": 0.04266790539974469,
+              "p_conservative": 0.3899276553997447,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796779800",
+              "decision": 1796780100,
+              "side": "Down",
+              "won": true,
+              "pnl": 19.45314921821747,
+              "stake": 9.898033210161914,
+              "shares": 29.35118242837938,
+              "cost_per_share": 0.33722775,
+              "fee_per_share": 0.00222775,
+              "execution_price": 0.335,
+              "full_kelly": 0.05642517037580402,
+              "fraction": 0.01,
+              "edge": 0.03739703712660497,
+              "p_conservative": 0.37462478712660496,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796786100",
+              "decision": 1796786400,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.09256470234409,
+              "stake": 10.09256470234409,
+              "shares": 28.64967625390416,
+              "cost_per_share": 0.35227500000000006,
+              "fee_per_share": 0.002275,
+              "execution_price": 0.35000000000000003,
+              "full_kelly": 0.05844422037509435,
+              "fraction": 0.01,
+              "edge": 0.03785578264245798,
+              "p_conservative": 0.39013078264245804,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Up",
+              "won": true,
+              "pnl": 17.209984213145546,
+              "stake": 9.991639055320649,
+              "shares": 27.201623268466196,
+              "cost_per_share": 0.36731775,
+              "fee_per_share": 0.00231775,
+              "execution_price": 0.365,
+              "full_kelly": 0.12362509847392501,
+              "fraction": 0.01,
+              "edge": 0.07821540545895445,
+              "p_conservative": 0.44553315545895444,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796796900",
+              "decision": 1796797200,
+              "side": "Down",
+              "won": true,
+              "pnl": 24.63655452768495,
+              "stake": 10.163738897452104,
+              "shares": 34.800293425137056,
+              "cost_per_share": 0.292059,
+              "fee_per_share": 0.002059,
+              "execution_price": 0.29000000000000004,
+              "full_kelly": 0.09988542215170676,
+              "fraction": 0.01,
+              "edge": 0.07071298564350142,
+              "p_conservative": 0.36277198564350144,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796801400",
+              "decision": 1796801700,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.410104442728953,
+              "stake": 10.410104442728953,
+              "shares": 26.53073799242302,
+              "cost_per_share": 0.39237900000000003,
+              "fee_per_share": 0.002379,
+              "execution_price": 0.39,
+              "full_kelly": 0.1586306822153781,
+              "fraction": 0.01,
+              "edge": 0.09638733375839026,
+              "p_conservative": 0.4887663337583903,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796805000",
+              "decision": 1796805300,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.306003398301664,
+              "stake": 10.306003398301664,
+              "shares": 27.311975879557206,
+              "cost_per_share": 0.37734375,
+              "fee_per_share": 0.00234375,
+              "execution_price": 0.375,
+              "full_kelly": 0.11122894460003116,
+              "fraction": 0.01,
+              "edge": 0.06925739753611315,
+              "p_conservative": 0.44660114753611313,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.02,
+          "trades": 8,
+          "net_pnl": 8.022087439503935,
+          "ending_equity": 1008.0220874395039,
+          "max_drawdown": 0.01990000000000003,
+          "hit_rate": 0.375,
+          "equity": [
+            {
+              "t": 1796741100,
+              "equity": 990.0
+            },
+            {
+              "t": 1796748300,
+              "equity": 980.1
+            },
+            {
+              "t": 1796758200,
+              "equity": 998.9364633302556
+            },
+            {
+              "t": 1796777100,
+              "equity": 988.947098696953
+            },
+            {
+              "t": 1796792400,
+              "equity": 1005.2657495802133
+            },
+            {
+              "t": 1796797800,
+              "equity": 1028.489018915931
+            },
+            {
+              "t": 1796802300,
+              "equity": 1018.2041287267716
+            },
+            {
+              "t": 1796805900,
+              "equity": 1008.0220874395039
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "natgas-updown-15m-1796740200",
+              "decision": 1796740500,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 33.10162197947699,
+              "cost_per_share": 0.30210000000000004,
+              "fee_per_share": 0.0021000000000000003,
+              "execution_price": 0.30000000000000004,
+              "full_kelly": 0.08735929952009136,
+              "fraction": 0.01,
+              "edge": 0.06096805513507175,
+              "p_conservative": 0.3630680551350718,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796747400",
+              "decision": 1796747700,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 32.2349832597871,
+              "cost_per_share": 0.30711975,
+              "fee_per_share": 0.00211975,
+              "execution_price": 0.30500000000000005,
+              "full_kelly": 0.10247486593866163,
+              "fraction": 0.01,
+              "edge": 0.07100281073029635,
+              "p_conservative": 0.3781225607302964,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796757300",
+              "decision": 1796757600,
+              "side": "Down",
+              "won": true,
+              "pnl": 18.836463330255604,
+              "stake": 9.801,
+              "shares": 28.637463330255603,
+              "cost_per_share": 0.34224400000000005,
+              "fee_per_share": 0.002244,
+              "execution_price": 0.34,
+              "full_kelly": 0.07597535127069413,
+              "fraction": 0.01,
+              "edge": 0.04997324315040669,
+              "p_conservative": 0.39221724315040674,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796776200",
+              "decision": 1796776500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.989364633302555,
+              "stake": 9.989364633302555,
+              "shares": 27.958721551073197,
+              "cost_per_share": 0.35728975,
+              "fee_per_share": 0.0022897500000000006,
+              "execution_price": 0.35500000000000004,
+              "full_kelly": 0.05078167867984789,
+              "fraction": 0.01,
+              "edge": 0.032637905399744704,
+              "p_conservative": 0.3899276553997447,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Up",
+              "won": true,
+              "pnl": 16.318650883260283,
+              "stake": 9.889470986969531,
+              "shares": 26.208121870229814,
+              "cost_per_share": 0.37734375,
+              "fee_per_share": 0.00234375,
+              "execution_price": 0.375,
+              "full_kelly": 0.10951372520384155,
+              "fraction": 0.01,
+              "edge": 0.06818940545895447,
+              "p_conservative": 0.44553315545895444,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796796900",
+              "decision": 1796797200,
+              "side": "Down",
+              "won": true,
+              "pnl": 23.22326933571767,
+              "stake": 10.052657495802134,
+              "shares": 33.275926831519804,
+              "cost_per_share": 0.30210000000000004,
+              "fee_per_share": 0.0021000000000000003,
+              "execution_price": 0.30000000000000004,
+              "full_kelly": 0.08693507041625076,
+              "fraction": 0.01,
+              "edge": 0.0606719856435014,
+              "p_conservative": 0.36277198564350144,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796801400",
+              "decision": 1796801700,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.28489018915931,
+              "stake": 10.28489018915931,
+              "shares": 25.558872239461504,
+              "cost_per_share": 0.40240000000000004,
+              "fee_per_share": 0.0024,
+              "execution_price": 0.4,
+              "full_kelly": 0.1445219775073465,
+              "fraction": 0.01,
+              "edge": 0.08636633375839026,
+              "p_conservative": 0.4887663337583903,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796805000",
+              "decision": 1796805300,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.182041287267717,
+              "stake": 10.182041287267717,
+              "shares": 26.28520646663982,
+              "cost_per_share": 0.38736775,
+              "fee_per_share": 0.00236775,
+              "execution_price": 0.385,
+              "full_kelly": 0.09668671137719753,
+              "fraction": 0.01,
+              "edge": 0.05923339753611312,
+              "p_conservative": 0.44660114753611313,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_kelly",
+          "ask_addon": 0.05,
+          "trades": 5,
+          "net_pnl": 4.200320534534285,
+          "ending_equity": 1004.2003205345343,
+          "max_drawdown": 0.01990000000000003,
+          "hit_rate": 0.4,
+          "equity": [
+            {
+              "t": 1796741100,
+              "equity": 990.0
+            },
+            {
+              "t": 1796748300,
+              "equity": 980.1
+            },
+            {
+              "t": 1796792400,
+              "equity": 994.3558616730454
+            },
+            {
+              "t": 1796797800,
+              "equity": 1014.3437581156912
+            },
+            {
+              "t": 1796802300,
+              "equity": 1004.2003205345343
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "natgas-updown-15m-1796740200",
+              "decision": 1796740500,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 30.101351249657593,
+              "cost_per_share": 0.33221100000000003,
+              "fee_per_share": 0.002211,
+              "execution_price": 0.33,
+              "full_kelly": 0.04620779188496929,
+              "fraction": 0.01,
+              "edge": 0.030857055135071754,
+              "p_conservative": 0.3630680551350718,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796747400",
+              "decision": 1796747700,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 29.357014658491185,
+              "cost_per_share": 0.33722775,
+              "fee_per_share": 0.00222775,
+              "execution_price": 0.335,
+              "full_kelly": 0.0617026598960599,
+              "fraction": 0.01,
+              "edge": 0.04089481073029638,
+              "p_conservative": 0.3781225607302964,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Up",
+              "won": true,
+              "pnl": 14.255861673045382,
+              "stake": 9.801,
+              "shares": 24.056861673045383,
+              "cost_per_share": 0.40740974999999996,
+              "fee_per_share": 0.0024097499999999996,
+              "execution_price": 0.40499999999999997,
+              "full_kelly": 0.06433350103035695,
+              "fraction": 0.01,
+              "edge": 0.038123405458954485,
+              "p_conservative": 0.44553315545895444,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796796900",
+              "decision": 1796797200,
+              "side": "Down",
+              "won": true,
+              "pnl": 19.987896442645827,
+              "stake": 9.943558616730455,
+              "shares": 29.93145505937628,
+              "cost_per_share": 0.33221100000000003,
+              "fee_per_share": 0.002211,
+              "execution_price": 0.33,
+              "full_kelly": 0.04576443404054485,
+              "fraction": 0.01,
+              "edge": 0.030560985643501404,
+              "p_conservative": 0.36277198564350144,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796801400",
+              "decision": 1796801700,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.143437581156913,
+              "stake": 10.143437581156913,
+              "shares": 23.455692277638192,
+              "cost_per_share": 0.432451,
+              "fee_per_share": 0.002451,
+              "execution_price": 0.43,
+              "full_kelly": 0.09922550080854747,
+              "fraction": 0.01,
+              "edge": 0.05631533375839032,
+              "p_conservative": 0.4887663337583903,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        },
+        {
+          "mode": "illustrative_historical_flat",
+          "ask_addon": 0.02,
+          "trades": 8,
+          "net_pnl": 8.022087439503935,
+          "ending_equity": 1008.0220874395039,
+          "max_drawdown": 0.01990000000000003,
+          "hit_rate": 0.375,
+          "equity": [
+            {
+              "t": 1796741100,
+              "equity": 990.0
+            },
+            {
+              "t": 1796748300,
+              "equity": 980.1
+            },
+            {
+              "t": 1796758200,
+              "equity": 998.9364633302556
+            },
+            {
+              "t": 1796777100,
+              "equity": 988.947098696953
+            },
+            {
+              "t": 1796792400,
+              "equity": 1005.2657495802133
+            },
+            {
+              "t": 1796797800,
+              "equity": 1028.489018915931
+            },
+            {
+              "t": 1796802300,
+              "equity": 1018.2041287267716
+            },
+            {
+              "t": 1796805900,
+              "equity": 1008.0220874395039
+            }
+          ],
+          "trade_log": [
+            {
+              "slug": "natgas-updown-15m-1796740200",
+              "decision": 1796740500,
+              "side": "Down",
+              "won": false,
+              "pnl": -10.0,
+              "stake": 10.0,
+              "shares": 33.10162197947699,
+              "cost_per_share": 0.30210000000000004,
+              "fee_per_share": 0.0021000000000000003,
+              "execution_price": 0.30000000000000004,
+              "full_kelly": 0.08735929952009136,
+              "fraction": 0.01,
+              "edge": 0.06096805513507175,
+              "p_conservative": 0.3630680551350718,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796747400",
+              "decision": 1796747700,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.9,
+              "stake": 9.9,
+              "shares": 32.2349832597871,
+              "cost_per_share": 0.30711975,
+              "fee_per_share": 0.00211975,
+              "execution_price": 0.30500000000000005,
+              "full_kelly": 0.10247486593866163,
+              "fraction": 0.01,
+              "edge": 0.07100281073029635,
+              "p_conservative": 0.3781225607302964,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796757300",
+              "decision": 1796757600,
+              "side": "Down",
+              "won": true,
+              "pnl": 18.836463330255604,
+              "stake": 9.801,
+              "shares": 28.637463330255603,
+              "cost_per_share": 0.34224400000000005,
+              "fee_per_share": 0.002244,
+              "execution_price": 0.34,
+              "full_kelly": 0.07597535127069413,
+              "fraction": 0.01,
+              "edge": 0.04997324315040669,
+              "p_conservative": 0.39221724315040674,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796776200",
+              "decision": 1796776500,
+              "side": "Down",
+              "won": false,
+              "pnl": -9.989364633302555,
+              "stake": 9.989364633302555,
+              "shares": 27.958721551073197,
+              "cost_per_share": 0.35728975,
+              "fee_per_share": 0.0022897500000000006,
+              "execution_price": 0.35500000000000004,
+              "full_kelly": 0.05078167867984789,
+              "fraction": 0.01,
+              "edge": 0.032637905399744704,
+              "p_conservative": 0.3899276553997447,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796791500",
+              "decision": 1796791800,
+              "side": "Up",
+              "won": true,
+              "pnl": 16.318650883260283,
+              "stake": 9.889470986969531,
+              "shares": 26.208121870229814,
+              "cost_per_share": 0.37734375,
+              "fee_per_share": 0.00234375,
+              "execution_price": 0.375,
+              "full_kelly": 0.10951372520384155,
+              "fraction": 0.01,
+              "edge": 0.06818940545895447,
+              "p_conservative": 0.44553315545895444,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796796900",
+              "decision": 1796797200,
+              "side": "Down",
+              "won": true,
+              "pnl": 23.22326933571767,
+              "stake": 10.052657495802134,
+              "shares": 33.275926831519804,
+              "cost_per_share": 0.30210000000000004,
+              "fee_per_share": 0.0021000000000000003,
+              "execution_price": 0.30000000000000004,
+              "full_kelly": 0.08693507041625076,
+              "fraction": 0.01,
+              "edge": 0.0606719856435014,
+              "p_conservative": 0.36277198564350144,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796801400",
+              "decision": 1796801700,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.28489018915931,
+              "stake": 10.28489018915931,
+              "shares": 25.558872239461504,
+              "cost_per_share": 0.40240000000000004,
+              "fee_per_share": 0.0024,
+              "execution_price": 0.4,
+              "full_kelly": 0.1445219775073465,
+              "fraction": 0.01,
+              "edge": 0.08636633375839026,
+              "p_conservative": 0.4887663337583903,
+              "reason": "eligible"
+            },
+            {
+              "slug": "natgas-updown-15m-1796805000",
+              "decision": 1796805300,
+              "side": "Up",
+              "won": false,
+              "pnl": -10.182041287267717,
+              "stake": 10.182041287267717,
+              "shares": 26.28520646663982,
+              "cost_per_share": 0.38736775,
+              "fee_per_share": 0.00236775,
+              "execution_price": 0.385,
+              "full_kelly": 0.09668671137719753,
+              "fraction": 0.01,
+              "edge": 0.05923339753611312,
+              "p_conservative": 0.44660114753611313,
+              "reason": "eligible"
+            }
+          ],
+          "limitation": "Assumed ask markup and immediate settlement; no historical depth or verified quote arrival times. Not executable evidence."
+        }
+      ],
+      "no_bet": {
+        "net_pnl": 0,
+        "trades": 0
+      },
+      "evidence": "No verified executable edge established",
+      "walk_forward": {
+        "n": 100,
+        "ensemble": {
+          "n": 100,
+          "brier": 0.19216799391579642,
+          "log_loss": 0.5684905495059618,
+          "accuracy": 0.68,
+          "calibration": [
+            {
+              "bin": 2,
+              "n": 13,
+              "predicted": 0.25764688477203923,
+              "observed": 0.07692307692307693
+            },
+            {
+              "bin": 3,
+              "n": 19,
+              "predicted": 0.3573594483681472,
+              "observed": 0.3157894736842105
+            },
+            {
+              "bin": 4,
+              "n": 23,
+              "predicted": 0.4534363972829574,
+              "observed": 0.4782608695652174
+            },
+            {
+              "bin": 5,
+              "n": 18,
+              "predicted": 0.5525560247472795,
+              "observed": 0.5
+            },
+            {
+              "bin": 6,
+              "n": 11,
+              "predicted": 0.6514098959987935,
+              "observed": 0.6363636363636364
+            },
+            {
+              "bin": 7,
+              "n": 8,
+              "predicted": 0.7691833389516005,
+              "observed": 1
+            },
+            {
+              "bin": 8,
+              "n": 8,
+              "predicted": 0.822903096027558,
+              "observed": 0.875
+            }
+          ],
+          "ece": 0.07085027705127779
+        },
+        "market": {
+          "n": 100,
+          "brier": 0.18590775,
+          "log_loss": 0.548162101844065,
+          "accuracy": 0.69,
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 4,
+              "predicted": 0.08,
+              "observed": 0
+            },
+            {
+              "bin": 1,
+              "n": 8,
+              "predicted": 0.15437499999999998,
+              "observed": 0.25
+            },
+            {
+              "bin": 2,
+              "n": 15,
+              "predicted": 0.25033333333333335,
+              "observed": 0.26666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 16,
+              "predicted": 0.359375,
+              "observed": 0.25
+            },
+            {
+              "bin": 4,
+              "n": 15,
+              "predicted": 0.43866666666666665,
+              "observed": 0.6
+            },
+            {
+              "bin": 5,
+              "n": 12,
+              "predicted": 0.5429166666666667,
+              "observed": 0.4166666666666667
+            },
+            {
+              "bin": 6,
+              "n": 9,
+              "predicted": 0.6516666666666667,
+              "observed": 0.6666666666666666
+            },
+            {
+              "bin": 7,
+              "n": 9,
+              "predicted": 0.7455555555555555,
+              "observed": 0.8888888888888888
+            },
+            {
+              "bin": 8,
+              "n": 7,
+              "predicted": 0.8428571428571429,
+              "observed": 0.8571428571428571
+            },
+            {
+              "bin": 9,
+              "n": 5,
+              "predicted": 0.921,
+              "observed": 1
+            }
+          ],
+          "ece": 0.08934999999999998
+        }
+      }
+    }
+  },
+  "selection_policy": "Fixed expert formulas; weights learned on chronological validation only. No test-set parameter selection."
+}
