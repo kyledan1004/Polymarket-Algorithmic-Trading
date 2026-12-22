@@ -60,7 +60,7 @@ A local read-only tool to monitor the current BTC 15-minute Up/Down market and e
 
 ## Current-rule walk-forward study
 
-Run `py research_backtest.py --days 56 --fast-days 7` to retrieve resolved 15-minute
+Run `py research_backtest.py --days 90 --fast-days 7` to retrieve resolved 15-minute
 and hourly BTC Up/Down markets, paired historical outcome prices, published
 Chainlink TWAP targets/final values, and one-minute exchange candles. The script
 cross-checks each resolved winner against Gamma's published target and final price,
@@ -72,16 +72,20 @@ earlier markets.
 Results are written to `research_report.md` and `research_results.json`. Public
 responses are cached under `.cache/crypto-research/`; that cache is ignored by Git.
 Use `--end-utc "YYYY-MM-DDTHH:00:00Z"` to freeze a historical sample endpoint and
-reproduce the same window later.
+reproduce the same window later. The sample can span up to 90 days.
 The collector uses public endpoints only, reads no credentials, and never submits
-orders. The wider sample uses 5-minute market-price history; 1-minute market prices
-are tested only for the latest week. No second-level historical order book is
-available. Exchange spot is only a proxy for the official Chainlink TWAP feed, and
-the historical price series is not an executable ask. Simulated costs therefore
-include a configurable slippage buffer and published taker fees but cannot prove a
-real fill. The Markov chain uses the same quote interval as its forecast (5 minutes
-for the broad sample, 1 minute for late entries) and requires at least 1,000 prior
-transitions; one-minute market baselines are limited to the latest week.
+orders. Historical Polymarket quote retention varies by resolution and market; the
+report records measured 5-minute and 1-minute coverage. Spot/outcome models are
+evaluated across the full out-of-sample period, while market-implied and Markov
+metrics use only observations with usable fine-grained quotes. Missing or expired
+quotes are not interpolated.
+One-minute market prices are requested only for the latest week. No second-level
+historical order book is available. Exchange spot is only a proxy for the official
+Chainlink TWAP feed, and the historical price series is not an executable ask.
+Simulated costs therefore include a configurable slippage buffer and published
+taker fees but cannot prove a real fill. The Markov chain uses the same quote
+interval as its forecast (5 minutes for the broad sample, 1 minute for late entries)
+and requires at least 1,000 prior transitions.
 
 Kelly is evaluated only as a sizing rule applied to out-of-sample model forecasts;
 it cannot create predictive edge. The Martingale comparison changes stake size,

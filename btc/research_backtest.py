@@ -1,7 +1,7 @@
 """Walk-forward paper study of Polymarket BTC Up/Down markets.
 
-Uses public Gamma, Data API v2, and Binance candle endpoints. It never places
-orders and never reads local credentials.
+Uses public Gamma, Data API v2, Binance, and Coinbase endpoints. It never
+places orders and never reads local credentials.
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ INTERVALS = {"15m": 900, "1h": 3600}
 BUCKET = 300
 FAST_BUCKET = 60
 TRAIN_DAYS = 28
+MAX_SAMPLE_DAYS = 90
 SLOTS = {
     900: [("5m-after-open", 300, 300), ("5m-to-close", 600, 300),
           ("1m-to-close", 840, 60)],
@@ -262,7 +263,52 @@ def fetch_coinbase_candles(start, end, workers):
     return sorted(candles.items()), errors
 
 
-def acquire(days=56, fast_days=7, workers=12, end_timestamp=None):
+def has_usable_history(points):
+    for point in points:
+        try:
+            resolution = int(point.get("resolution_seconds", 0))
+            price = float(point.get("price"))
+        except (TypeError, ValueError):
+            continue
+        if resolution > 0 and 0 < price < 1:
+            return True
+    return False
+
+
+def price_history_coverage(markets, history_key):
+    with_up = []
+    with_down = []
+    with_both = []
+    for market in markets:
+        history = market.get("histories", {}).get(history_key, {})
+        up = has_usable_history(history.get("up", []))
+        down = has_usable_history(history.get("down", []))
+        if up:
+            with_up.append(market)
+        if down:
+            with_down.append(market)
+        if up and down:
+            with_both.append(market)
+
+    def market_range(rows):
+        if not rows:
+            return {"first_start_utc": None, "last_start_utc": None}
+        return {
+            "first_start_utc": dt.datetime.fromtimestamp(
+                min(market["start"] for market in rows), dt.timezone.utc).isoformat(),
+            "last_start_utc": dt.datetime.fromtimestamp(
+                max(market["start"] for market in rows), dt.timezone.utc).isoformat(),
+        }
+
+    return {
+        "markets_with_up_history": len(with_up),
+        "markets_with_down_history": len(with_down),
+        "markets_with_both_sides": len(with_both),
+        **market_range(with_both),
+    }
+
+
+def acquire(days=90, fast_days=7, workers=12, end_timestamp=None):
     now = int(time.time()) if end_timestamp is None else int(end_timestamp)
     end = now // 3600 * 3600
     start = end - days * 86400
@@ -342,7 +388,10 @@ def acquire(days=56, fast_days=7, workers=12, end_timestamp=None):
         "markets_15m": sum(m["end"] - m["start"] == 900 for m in loaded),
         "markets_1h": sum(m["end"] - m["start"] == 3600 for m in loaded),
         "market_ranges": market_ranges,
-        "one_minute_markets": sum(bool(m["histories"]["1m"]) for m in loaded),
+        "price_history": {
+            "5m": price_history_coverage(loaded, "5m"),
+            "1m": price_history_coverage(loaded, "1m"),
+        },
         "one_minute_candles": len(candles),
         "exclusions": exclusions,
     }
@@ -728,15 +777,25 @@ def model_metrics(rows, model):
             trades.append((row, side, cost))
     if trades:
         pnl = sum(realized_net(row["winner_up"], side, cost) for row, side, cost in trades)
+        trade_net = [
+            {
+                "start": row["start"],
+                "net_per_dollar": realized_net(row["winner_up"], side, cost),
+            }
+            for row, side, cost in trades
+        ]
         out["edge_trades"] = len(trades)
         out["edge_win_rate"] = statistics.mean(
             (row["winner_up"] if side == "up" else not row["winner_up"])
             for row, side, _ in trades)
         out["edge_net_per_dollar"] = pnl / len(trades)
         out["edge_roi"] = pnl / len(trades)
+        out["edge_net_per_dollar_95pct_day_bootstrap"] = daily_bootstrap_mean_interval(
+            trade_net, lambda row: row["net_per_dollar"])
     else:
         out.update({"edge_trades": 0, "edge_win_rate": None,
-                    "edge_net_per_dollar": None, "edge_roi": None})
+                    "edge_net_per_dollar": None, "edge_roi": None,
+                    "edge_net_per_dollar_95pct_day_bootstrap": None})
 
     out["kelly"] = {}
     for name, multiplier, cap in (("full", 1.0, 1.0), ("quarter_cap_1pct", 0.25, 0.01)):
@@ -875,6 +934,17 @@ def md_cell(value, digits=3):
 
 def render_report(result):
     coverage = result["coverage"]
+    history_5m = coverage["price_history"]["5m"]
+    history_1m = coverage["price_history"]["1m"]
+
+    def history_coverage_text(item):
+        if item["markets_with_both_sides"] == 0:
+            return "no paired Up/Down histories"
+        return (
+            f"{item['markets_with_both_sides']} markets with paired Up/Down histories "
+            f"({item['first_start_utc']} to {item['last_start_utc']})"
+        )
+
     lines = [
         "# BTC Up/Down walk-forward research",
         "",
@@ -890,10 +960,12 @@ def render_report(result):
         f"to {coverage['market_ranges']['15m']['last_start_utc']}; hourly market starts span "
         f"{coverage['market_ranges']['1h']['first_start_utc']} to "
         f"{coverage['market_ranges']['1h']['last_start_utc']}.",
-        f"- One-minute Polymarket history markets: {coverage['one_minute_markets']}; "
-        f"one-minute {coverage['candle_provider']} closes: {coverage['one_minute_candles']}.",
-        f"- Polymarket price history is 5-minute for the full sample and 1-minute for the latest "
-        f"{coverage['fast_history_days']} days. Historical second-level order books are unavailable.",
+        f"- Polymarket 5-minute history: {history_coverage_text(history_5m)}; "
+        f"1-minute history: {history_coverage_text(history_1m)}.",
+        f"- One-minute {coverage['candle_provider']} closes: {coverage['one_minute_candles']}.",
+        f"- Five-minute market history is requested across the sample; actual availability varies "
+        f"by market. One-minute market history is requested for the latest {coverage['fast_history_days']} "
+        "days. Historical second-level order books are unavailable.",
         f"- First {TRAIN_DAYS} days are training-only. Each test-day model uses at most the preceding "
         f"{TRAIN_DAYS} days; the test data is never used to fit that day's forecasts.",
         f"- BTC spot is {coverage['candle_provider']}, not the Chainlink TWAP settlement stream. "
@@ -911,11 +983,12 @@ def render_report(result):
         "",
         "Brier score and log loss are proper probability scores (lower is better). Accuracy is "
         "not profitability. Edge trades are taken only where the forecast beats estimated share "
-        "cost after the fee and slippage buffer; P&L is net per dollar spent. Sample counts differ: "
-        "minute-resolution market baselines are limited to the latest week, while spot-only models "
-        "can use the full test window; Brier deltas use only matched market/model observations.",
+        "cost after the fee and slippage buffer; P&L is net per dollar spent. The net P&L "
+        "interval resamples days with trades. Market and Markov models require usable "
+        "fine-grained quotes, so their sample counts can be smaller than spot/outcome models, "
+        "which use the full test window. Brier deltas use only matched market/model observations.",
         "",
-        "|Horizon|Entry|Model|N|Accuracy|Brier|Log loss|Brier Δ vs market (day-bootstrap 95% CI)|Edge bets|Win rate|Net / $ spent|",
+        "|Horizon|Entry|Model|N|Accuracy|Brier|Log loss|Brier Δ vs market (day-bootstrap 95% CI)|Edge bets|Win rate|Net / $ spent (day-bootstrap 95% CI)|",
         "|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|",
     ]
     for group in result["groups"]:
@@ -923,13 +996,16 @@ def render_report(result):
             metric = group["models"][model]
             interval = metric.get("brier_delta_95pct_day_bootstrap")
             interval_text = "—" if not interval else f"[{interval[0]:.4f}, {interval[1]:.4f}]"
+            net_interval = metric.get("edge_net_per_dollar_95pct_day_bootstrap")
+            net_interval_text = "—" if not net_interval else (
+                f"[{net_interval[0]:.4f}, {net_interval[1]:.4f}]")
             lines.append(
                 f"|{group['horizon']}|{group['entry']}|{model}|{metric.get('n', 0)}|"
                 f"{md_cell(metric.get('accuracy'))}|{md_cell(metric.get('brier'))}|"
                 f"{md_cell(metric.get('log_loss'))}|"
                 f"{md_cell(metric.get('brier_delta_vs_market'))} {interval_text}|"
                 f"{metric.get('edge_trades', 0)}|{md_cell(metric.get('edge_win_rate'))}|"
-                f"{md_cell(metric.get('edge_net_per_dollar'))}|"
+                f"{md_cell(metric.get('edge_net_per_dollar'))} {net_interval_text}|"
             )
     lines.extend([
         "",
@@ -997,6 +1073,18 @@ def render_report(result):
             f"${doubled['max_stake']:.2f}|{doubled['max_consecutive_losses']}|"
             f"${doubled['max_drawdown_dollars']:.2f}|"
         )
+    best_edge = None
+    for group in result["groups"]:
+        for model in MODELS:
+            metric = group["models"][model]
+            net = metric.get("edge_net_per_dollar")
+            if net is not None and (best_edge is None or net > best_edge[2]["edge_net_per_dollar"]):
+                best_edge = (group, model, metric)
+    best_martingale = max(
+        result["groups"],
+        key=lambda group: group["market_favorite"]["martingale_cap_32"]["net_pnl"],
+        default=None,
+    )
     lines.extend([
         "",
         "## Coverage and exclusions",
@@ -1021,6 +1109,37 @@ def render_report(result):
         "of future performance. Do not infer a repeatable time-of-week edge or deploy Kelly from "
         "this sample alone.",
         "",
+    ])
+    if best_edge:
+        group, model, metric = best_edge
+        interval = metric.get("edge_net_per_dollar_95pct_day_bootstrap")
+        interval_text = "not estimable" if not interval else (
+            f"[{interval[0]:.4f}, {interval[1]:.4f}]")
+        brier_interval = metric.get("brier_delta_95pct_day_bootstrap")
+        brier_text = "not estimable" if not brier_interval else (
+            f"[{brier_interval[0]:.4f}, {brier_interval[1]:.4f}]")
+        three_cent_net = group["cost_sensitivity"]["3c"][model]["edge_net_per_dollar"]
+        lines.append(
+            f"- The best in-sample post-cost cell was {group['horizon']} {group['entry']} "
+            f"{model}: {metric['edge_net_per_dollar']:.3f} net per dollar over "
+            f"{metric['edge_trades']} bets at the {result['method']['slippage_buffer_cents']:.1f}¢ "
+            f"buffer (day-bootstrap 95% CI {interval_text}). Its matched Brier-delta CI was "
+            f"{brier_text}; at a 3¢ buffer net was {md_cell(three_cent_net)}. This is a "
+            "post-hoc selection across many tests, not evidence of a repeatable edge."
+        )
+    if best_martingale:
+        martingale = best_martingale["market_favorite"]["martingale_cap_32"]
+        flat = best_martingale["market_favorite"]["flat"]
+        lines.append(
+            f"- The highest capped-Martingale P&L cell was {best_martingale['horizon']} "
+            f"{best_martingale['entry']} at ${martingale['net_pnl']:.2f} versus "
+            f"${flat['net_pnl']:.2f} for flat $1 bets; it reached a "
+            f"${martingale['max_stake']:.2f} stake and "
+            f"${martingale['max_drawdown_dollars']:.2f} drawdown. This path-dependent "
+            "comparison does not imply a positive expected value."
+        )
+    lines.extend([
+        "",
         "Martingale changes stake size, not the conditional expected value of a bet. Its capped "
         "doubling comparison is shown against flat $1 bets on the market favorite; it can create "
         "larger drawdowns and is not a signal.",
@@ -1044,15 +1163,16 @@ def render_report(result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--days", type=int, default=56, help="sample length, maximum 56 days")
+    parser.add_argument("--days", type=int, default=90,
+                        help="sample length, maximum 90 days")
     parser.add_argument("--fast-days", type=int, default=7,
                         help="recent interval for one-minute Polymarket prices")
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--slippage-cents", type=float, default=1.0)
-    parser.add_argument("--end-utc", help="freeze the sample end, e.g. 2026-12-22T05:00:00Z")
+    parser.add_argument("--end-utc", help="freeze the sample end, e.g. 2026-12-22T06:00:00Z")
     args = parser.parse_args()
-    if not 1 <= args.days <= 56:
-        parser.error("--days must be between 1 and 56 to stay within documented fine-grain retention")
+    if not 1 <= args.days <= MAX_SAMPLE_DAYS:
+        parser.error(f"--days must be between 1 and {MAX_SAMPLE_DAYS}")
     if not 0 <= args.fast_days <= args.days:
         parser.error("--fast-days must be between 0 and --days")
     if not 1 <= args.workers <= 20:

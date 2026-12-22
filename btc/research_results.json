@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-22T05:57:16.704756+00:00",
+  "created_utc": "2026-12-22T06:30:39.601128+00:00",
   "method": {
     "walk_forward_training_days": 28,
     "market_history_bucket_seconds": 300,
@@ -10,37 +10,52 @@
     "settlement": "resolved outcome cross-checked against published Chainlink TWAP target/final values"
   },
   "coverage": {
-    "requested_start_utc": "2026-10-27T05:00:00+00:00",
-    "requested_end_utc": "2026-12-22T05:00:00+00:00",
-    "requested_days": 56,
+    "requested_start_utc": "2026-09-23T06:00:00+00:00",
+    "requested_end_utc": "2026-12-22T06:00:00+00:00",
+    "requested_days": 90,
     "fast_history_days": 7,
     "metadata_errors": 0,
     "price_history_errors": 0,
-    "candle_errors": 81,
-    "binance_errors": 81,
+    "candle_errors": 130,
+    "binance_errors": 130,
     "coinbase_errors": 0,
     "candle_provider": "Coinbase BTC-USD",
-    "candidate_markets": 6720,
-    "resolved_chainlink_markets": 6183,
-    "markets_15m": 5363,
-    "markets_1h": 820,
+    "candidate_markets": 10800,
+    "resolved_chainlink_markets": 9446,
+    "markets_15m": 8625,
+    "markets_1h": 821,
     "market_ranges": {
       "15m": {
-        "count": 5363,
-        "first_start_utc": "2026-10-27T05:00:00+00:00",
-        "last_start_utc": "2026-12-22T04:45:00+00:00"
+        "count": 8625,
+        "first_start_utc": "2026-09-23T06:00:00+00:00",
+        "last_start_utc": "2026-12-22T05:45:00+00:00"
       },
       "1h": {
-        "count": 820,
+        "count": 821,
         "first_start_utc": "2026-11-18T00:00:00+00:00",
-        "last_start_utc": "2026-12-22T04:00:00+00:00"
+        "last_start_utc": "2026-12-22T05:00:00+00:00"
       }
     },
-    "one_minute_markets": 837,
-    "one_minute_candles": 80512,
+    "price_history": {
+      "5m": {
+        "markets_with_up_history": 7072,
+        "markets_with_down_history": 7072,
+        "markets_with_both_sides": 7072,
+        "first_start_utc": "2026-10-18T00:00:00+00:00",
+        "last_start_utc": "2026-12-22T05:45:00+00:00"
+      },
+      "1m": {
+        "markets_with_up_history": 837,
+        "markets_with_down_history": 837,
+        "markets_with_both_sides": 837,
+        "first_start_utc": "2026-12-15T06:00:00+00:00",
+        "last_start_utc": "2026-12-22T05:45:00+00:00"
+      }
+    },
+    "one_minute_candles": 129472,
     "exclusions": {
-      "market metadata unavailable": 530,
-      "'finalPrice'": 5,
+      "'finalPrice'": 7,
+      "market metadata unavailable": 1345,
       "'priceToBeat'": 2
     }
   },
@@ -48,18 +63,19 @@
     {
       "horizon": "15m",
       "entry": "1m-to-close",
-      "n": 2609,
+      "n": 5867,
       "models": {
         "market": {
           "n": 670,
-          "up_rate": 0.48059701492537316,
+          "up_rate": 0.4791044776119403,
           "accuracy": 0.9522388059701492,
-          "brier": 0.03365076384072198,
-          "log_loss": 0.1164814447341382,
+          "brier": 0.033653961228781684,
+          "log_loss": 0.1165226683448403,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -76,20 +92,24 @@
           }
         },
         "brownian": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.9482560367957071,
-          "brier": 0.03819909808369356,
-          "log_loss": 0.153100903723564,
-          "brier_delta_vs_market": 0.006651575371943124,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.9444349752854951,
+          "brier": 0.04097226080141321,
+          "log_loss": 0.15446998271909218,
+          "brier_delta_vs_market": 0.006641723352084402,
           "brier_delta_95pct_day_bootstrap": [
-            -0.0018856228338439743,
-            0.01801191630669714
+            -0.0019165190173936438,
+            0.01800209360832609
           ],
           "edge_trades": 488,
-          "edge_win_rate": 0.7192622950819673,
-          "edge_net_per_dollar": -0.06179325203540826,
-          "edge_roi": -0.06179325203540826,
+          "edge_win_rate": 0.7213114754098361,
+          "edge_net_per_dollar": -0.05974406976081614,
+          "edge_roi": -0.05974406976081614,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.18374459334842813,
+            0.11202645157602799
+          ],
           "kelly": {
             "full": {
               "bets": 488,
@@ -99,99 +119,111 @@
             },
             "quarter_cap_1pct": {
               "bets": 488,
-              "ending_bankroll": 727.0708613775128,
-              "return_pct": -27.292913862248724,
-              "max_drawdown_pct": 40.43922587495593
+              "ending_bankroll": 734.4150184693863,
+              "return_pct": -26.55849815306137,
+              "max_drawdown_pct": 40.439225874955966
             }
           }
         },
         "markov": {
-          "n": 594,
-          "up_rate": 0.48148148148148145,
-          "accuracy": 0.936026936026936,
-          "brier": 0.16649920554783545,
-          "log_loss": 0.5233199308180174,
-          "brier_delta_vs_market": 0.13334988066286646,
+          "n": 598,
+          "up_rate": 0.479933110367893,
+          "accuracy": 0.9381270903010034,
+          "brier": 0.16692986755632924,
+          "log_loss": 0.524222307535784,
+          "brier_delta_vs_market": 0.13399714726925302,
           "brier_delta_95pct_day_bootstrap": [
-            0.12376525780881872,
-            0.14306424202336582
+            0.12422786526013109,
+            0.14350173395862714
           ],
-          "edge_trades": 590,
-          "edge_win_rate": 0.04406779661016949,
-          "edge_net_per_dollar": -0.6719120366334764,
-          "edge_roi": -0.6719120366334764,
+          "edge_trades": 594,
+          "edge_win_rate": 0.04377104377104377,
+          "edge_net_per_dollar": -0.6741213831881332,
+          "edge_roi": -0.6741213831881332,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.9124083343362643,
+            -0.4377210376478944
+          ],
           "kelly": {
             "full": {
-              "bets": 590,
-              "ending_bankroll": 5.11705056977649e-101,
+              "bets": 594,
+              "ending_bankroll": 4.105856724466927e-102,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 590,
-              "ending_bankroll": 15.122772634393954,
-              "return_pct": -98.4877227365606,
-              "max_drawdown_pct": 98.4877227365606
+              "bets": 594,
+              "ending_bankroll": 14.527162241243564,
+              "return_pct": -98.54728377587564,
+              "max_drawdown_pct": 98.54728377587566
             }
           }
         },
         "time-of-week": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.512073591414335,
-          "brier": 0.252309646646255,
-          "log_loss": 0.6978929134379999,
-          "brier_delta_vs_market": 0.21641281093662865,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.5125276972899268,
+          "brier": 0.2515084574256539,
+          "log_loss": 0.6962403375086861,
+          "brier_delta_vs_market": 0.21638758796736376,
           "brier_delta_95pct_day_bootstrap": [
-            0.20624740838202293,
-            0.22634394746730704
+            0.20625833295491355,
+            0.22659903051321847
           ],
           "edge_trades": 663,
           "edge_win_rate": 0.04072398190045249,
           "edge_net_per_dollar": -0.6925055348756941,
           "edge_roi": -0.6925055348756941,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.9008996804721647,
+            -0.4724022856784022
+          ],
           "kelly": {
             "full": {
               "bets": 663,
-              "ending_bankroll": 1.407467892521809e-163,
+              "ending_bankroll": 1.492655954657853e-163,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
               "bets": 663,
-              "ending_bankroll": 7.951004588311896,
+              "ending_bankroll": 7.951004588311902,
               "return_pct": -99.20489954116881,
               "max_drawdown_pct": 99.20489954116881
             }
           }
         },
         "btc-state": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.9490226140283634,
-          "brier": 0.047852792479379,
-          "log_loss": 0.19809552984361842,
-          "brier_delta_vs_market": 0.01709326428582664,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.94477586500767,
+          "brier": 0.05187292870355341,
+          "log_loss": 0.21036033140591132,
+          "brier_delta_vs_market": 0.017083408454307485,
           "brier_delta_95pct_day_bootstrap": [
-            0.007905362301868436,
-            0.024619025353209423
+            0.00795052667317647,
+            0.024571557440506764
           ],
-          "edge_trades": 644,
-          "edge_win_rate": 0.15217391304347827,
-          "edge_net_per_dollar": -0.6235013557699346,
-          "edge_roi": -0.6235013557699346,
+          "edge_trades": 643,
+          "edge_win_rate": 0.15241057542768274,
+          "edge_net_per_dollar": -0.6229158213310075,
+          "edge_roi": -0.6229158213310075,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.7713676998223572,
+            -0.4270908513157585
+          ],
           "kelly": {
             "full": {
-              "bets": 644,
-              "ending_bankroll": 5.512589634941541e-22,
+              "bets": 643,
+              "ending_bankroll": 5.763104961806283e-22,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 644,
-              "ending_bankroll": 22.19603315126204,
-              "return_pct": -97.78039668487379,
-              "max_drawdown_pct": 97.7803966848738
+              "bets": 643,
+              "ending_bankroll": 22.37019813376332,
+              "return_pct": -97.76298018662366,
+              "max_drawdown_pct": 97.76298018662366
             }
           }
         }
@@ -199,18 +231,18 @@
       "market_favorite": {
         "flat": {
           "bets": 670,
-          "net_pnl": 0.46576705105399685,
+          "net_pnl": 0.49114796361548096,
           "dollars_spent": 670.0,
-          "net_per_dollar_spent": 0.0006951747030656669,
+          "net_per_dollar_spent": 0.0007330566621126582,
           "max_stake": 1.0,
           "max_consecutive_losses": 2,
           "max_drawdown_dollars": 6.3143123578834235
         },
         "martingale_cap_32": {
           "bets": 670,
-          "net_pnl": -1.5177233384764481,
+          "net_pnl": -1.492342425914964,
           "dollars_spent": 708.0,
-          "net_per_dollar_spent": -0.0021436770317463955,
+          "net_per_dollar_spent": -0.002107828285190627,
           "max_stake": 4.0,
           "max_consecutive_losses": 2,
           "max_drawdown_dollars": 7.290240020165684
@@ -225,13 +257,13 @@
           },
           "brownian": {
             "edge_trades": 659,
-            "edge_net_per_dollar": 0.27391903522940775,
-            "quarter_kelly_return_pct": -20.072945222557337
+            "edge_net_per_dollar": 0.2770472818035682,
+            "quarter_kelly_return_pct": -19.103565220306894
           },
           "markov": {
-            "edge_trades": 590,
-            "edge_net_per_dollar": -0.34571679313034237,
-            "quarter_kelly_return_pct": -96.4042582397196
+            "edge_trades": 594,
+            "edge_net_per_dollar": -0.3501227406513502,
+            "quarter_kelly_return_pct": -96.54592639743605
           },
           "time-of-week": {
             "edge_trades": 667,
@@ -240,8 +272,8 @@
           },
           "btc-state": {
             "edge_trades": 668,
-            "edge_net_per_dollar": -0.33098470943157293,
-            "quarter_kelly_return_pct": -96.23822060362711
+            "edge_net_per_dollar": -0.32940492053039094,
+            "quarter_kelly_return_pct": -96.1981215937028
           }
         },
         "1c": {
@@ -252,13 +284,13 @@
           },
           "brownian": {
             "edge_trades": 488,
-            "edge_net_per_dollar": -0.06179325203540826,
-            "quarter_kelly_return_pct": -27.292913862248724
+            "edge_net_per_dollar": -0.05974406976081614,
+            "quarter_kelly_return_pct": -26.55849815306137
           },
           "markov": {
-            "edge_trades": 590,
-            "edge_net_per_dollar": -0.6719120366334764,
-            "quarter_kelly_return_pct": -98.4877227365606
+            "edge_trades": 594,
+            "edge_net_per_dollar": -0.6741213831881332,
+            "quarter_kelly_return_pct": -98.54728377587564
           },
           "time-of-week": {
             "edge_trades": 663,
@@ -266,9 +298,9 @@
             "quarter_kelly_return_pct": -99.20489954116881
           },
           "btc-state": {
-            "edge_trades": 644,
-            "edge_net_per_dollar": -0.6235013557699346,
-            "quarter_kelly_return_pct": -97.78039668487379
+            "edge_trades": 643,
+            "edge_net_per_dollar": -0.6229158213310075,
+            "quarter_kelly_return_pct": -97.76298018662366
           }
         },
         "3c": {
@@ -279,13 +311,13 @@
           },
           "brownian": {
             "edge_trades": 417,
-            "edge_net_per_dollar": -0.10588440123778119,
-            "quarter_kelly_return_pct": -29.023909923082623
+            "edge_net_per_dollar": -0.10348631742482926,
+            "quarter_kelly_return_pct": -28.341624309464542
           },
           "markov": {
-            "edge_trades": 585,
-            "edge_net_per_dollar": -0.7815090116120321,
-            "quarter_kelly_return_pct": -99.0556162411219
+            "edge_trades": 589,
+            "edge_net_per_dollar": -0.7829928213803715,
+            "quarter_kelly_return_pct": -99.09288962090712
           },
           "time-of-week": {
             "edge_trades": 659,
@@ -293,9 +325,9 @@
             "quarter_kelly_return_pct": -99.51083959853182
           },
           "btc-state": {
-            "edge_trades": 579,
-            "edge_net_per_dollar": -0.7432946280095859,
-            "quarter_kelly_return_pct": -92.4007452703136
+            "edge_trades": 578,
+            "edge_net_per_dollar": -0.7428505010684261,
+            "quarter_kelly_return_pct": -92.35852655241032
           }
         }
       }
@@ -303,18 +335,19 @@
     {
       "horizon": "15m",
       "entry": "5m-after-open",
-      "n": 2609,
+      "n": 5867,
       "models": {
         "market": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.7025680337293982,
-          "brier": 0.19334686540335805,
-          "log_loss": 0.5669544372139892,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.7006988239304585,
+          "brier": 0.19373288862917354,
+          "log_loss": 0.5673962646626166,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -331,144 +364,160 @@
           }
         },
         "brownian": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.7021847451130702,
-          "brier": 0.1956955417749571,
-          "log_loss": 0.6108310318402381,
-          "brier_delta_vs_market": 0.002348676375431938,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.700869268791546,
+          "brier": 0.19526466788807115,
+          "log_loss": 0.5888523740525352,
+          "brier_delta_vs_market": 0.0015317792606020701,
           "brier_delta_95pct_day_bootstrap": [
-            -0.00014453498621868138,
-            0.005473815017286063
+            -0.0005229556322437392,
+            0.0037233603784022065
           ],
-          "edge_trades": 1540,
-          "edge_win_rate": 0.5357142857142857,
-          "edge_net_per_dollar": -0.06905051787299088,
-          "edge_roi": -0.06905051787299088,
+          "edge_trades": 4074,
+          "edge_win_rate": 0.5265095729013255,
+          "edge_net_per_dollar": -0.001777586352512309,
+          "edge_roi": -0.001777586352512309,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.042053526062597865,
+            0.03997261673105283
+          ],
           "kelly": {
             "full": {
-              "bets": 1540,
+              "bets": 4074,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 1540,
-              "ending_bankroll": 553.8938830235008,
-              "return_pct": -44.610611697649915,
-              "max_drawdown_pct": 47.479547424818584
+              "bets": 4074,
+              "ending_bankroll": 1281.5206771330363,
+              "return_pct": 28.15206771330363,
+              "max_drawdown_pct": 53.51780822021729
             }
           }
         },
         "markov": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.7021847451130702,
-          "brier": 0.1965831538578058,
-          "log_loss": 0.5756268111189993,
-          "brier_delta_vs_market": 0.0032362884544477827,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.700528379069371,
+          "brier": 0.19585484427187574,
+          "log_loss": 0.5731355294521132,
+          "brier_delta_vs_market": 0.0021219556427022044,
           "brier_delta_95pct_day_bootstrap": [
-            0.0014547389604090803,
-            0.004811519498078571
+            0.0009317969829559677,
+            0.0031941820824199886
           ],
-          "edge_trades": 1842,
-          "edge_win_rate": 0.32356134636264927,
-          "edge_net_per_dollar": -0.09387182642499525,
-          "edge_roi": -0.09387182642499525,
+          "edge_trades": 4512,
+          "edge_win_rate": 0.33931737588652483,
+          "edge_net_per_dollar": -0.04460262104803837,
+          "edge_roi": -0.04460262104803837,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.0883485385029748,
+            0.0025043384184636566
+          ],
           "kelly": {
             "full": {
-              "bets": 1842,
-              "ending_bankroll": 1.5257204103497919e-05,
-              "return_pct": -99.9999984742796,
-              "max_drawdown_pct": 99.99999970513326
+              "bets": 4512,
+              "ending_bankroll": 5.109682153369755e-11,
+              "return_pct": -99.9999999999949,
+              "max_drawdown_pct": 99.99999999999856
             },
             "quarter_cap_1pct": {
-              "bets": 1842,
-              "ending_bankroll": 281.78985130723476,
-              "return_pct": -71.82101486927652,
-              "max_drawdown_pct": 81.92541199251556
+              "bets": 4512,
+              "ending_bankroll": 230.87011416880642,
+              "return_pct": -76.91298858311936,
+              "max_drawdown_pct": 88.36342399394242
             }
           }
         },
         "time-of-week": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.512073591414335,
-          "brier": 0.252309646646255,
-          "log_loss": 0.6978929134379999,
-          "brier_delta_vs_market": 0.05896278124289698,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.5125276972899268,
+          "brier": 0.2515084574256539,
+          "log_loss": 0.6962403375086861,
+          "brier_delta_vs_market": 0.057775568796480374,
           "brier_delta_95pct_day_bootstrap": [
-            0.05182206398547435,
-            0.06598781945710427
+            0.05319551240280658,
+            0.06187206723177621
           ],
-          "edge_trades": 2458,
-          "edge_win_rate": 0.2937347436940602,
-          "edge_net_per_dollar": -0.1080839105314444,
-          "edge_roi": -0.1080839105314444,
+          "edge_trades": 5615,
+          "edge_win_rate": 0.3009795191451469,
+          "edge_net_per_dollar": -0.06449063286876551,
+          "edge_roi": -0.06449063286876551,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.1057730672524182,
+            -0.01865833022666422
+          ],
           "kelly": {
             "full": {
-              "bets": 2458,
-              "ending_bankroll": 2.2626811936588275e-144,
+              "bets": 5615,
+              "ending_bankroll": 5e-324,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 2458,
-              "ending_bankroll": 57.33443150659641,
-              "return_pct": -94.26655684934036,
-              "max_drawdown_pct": 96.16958829775214
+              "bets": 5615,
+              "ending_bankroll": 13.520496032470927,
+              "return_pct": -98.6479503967529,
+              "max_drawdown_pct": 99.10156734301752
             }
           }
         },
         "btc-state": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.7006515906477577,
-          "brier": 0.20679775559766542,
-          "log_loss": 0.6038878879381686,
-          "brier_delta_vs_market": 0.013450890194307381,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.6988239304584967,
+          "brier": 0.20741172400774846,
+          "log_loss": 0.6051349413423048,
+          "brier_delta_vs_market": 0.01367883537857493,
           "brier_delta_95pct_day_bootstrap": [
-            0.010116052527825523,
-            0.017176601253300592
+            0.011316946681264916,
+            0.015805240444839077
           ],
-          "edge_trades": 2302,
-          "edge_win_rate": 0.40399652476107734,
-          "edge_net_per_dollar": -0.09401999973817371,
-          "edge_roi": -0.09401999973817371,
+          "edge_trades": 5301,
+          "edge_win_rate": 0.40030182984342577,
+          "edge_net_per_dollar": -0.07152176942965968,
+          "edge_roi": -0.07152176942965968,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.10635287031329044,
+            -0.03243841607842461
+          ],
           "kelly": {
             "full": {
-              "bets": 2302,
-              "ending_bankroll": 7.952025096579349e-38,
+              "bets": 5301,
+              "ending_bankroll": 2.3462718634361645e-91,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 2302,
-              "ending_bankroll": 121.29878865455053,
-              "return_pct": -87.87012113454495,
-              "max_drawdown_pct": 91.44770995492196
+              "bets": 5301,
+              "ending_bankroll": 19.865380613042888,
+              "return_pct": -98.01346193869571,
+              "max_drawdown_pct": 98.25946198887878
             }
           }
         }
       },
       "market_favorite": {
         "flat": {
-          "bets": 2609,
-          "net_pnl": -49.01191503425008,
-          "dollars_spent": 2609.0,
-          "net_per_dollar_spent": -0.018785709097067872,
+          "bets": 5867,
+          "net_pnl": -150.02872726430047,
+          "dollars_spent": 5867.0,
+          "net_per_dollar_spent": -0.02557162557768885,
           "max_stake": 1.0,
           "max_consecutive_losses": 6,
-          "max_drawdown_dollars": 77.56645642692648
+          "max_drawdown_dollars": 181.06755892122715
         },
         "martingale_cap_32": {
-          "bets": 2609,
-          "net_pnl": -98.9509688022737,
-          "dollars_spent": 4469.0,
-          "net_per_dollar_spent": -0.022141635444679727,
+          "bets": 5867,
+          "net_pnl": -195.935048205498,
+          "dollars_spent": 9889.0,
+          "net_per_dollar_spent": -0.01981343393725331,
           "max_stake": 32.0,
           "max_consecutive_losses": 6,
-          "max_drawdown_dollars": 151.1861420564083
+          "max_drawdown_dollars": 242.69769353201494
         }
       },
       "cost_sensitivity": {
@@ -479,24 +528,24 @@
             "quarter_kelly_return_pct": 0.19767890043842495
           },
           "brownian": {
-            "edge_trades": 2048,
-            "edge_net_per_dollar": -0.05628231942519249,
-            "quarter_kelly_return_pct": -52.67197125968133
+            "edge_trades": 5124,
+            "edge_net_per_dollar": 0.005724531625882359,
+            "quarter_kelly_return_pct": 91.06249459032676
           },
           "markov": {
-            "edge_trades": 2220,
-            "edge_net_per_dollar": -0.07202147817615545,
-            "quarter_kelly_return_pct": -67.89166876881944
+            "edge_trades": 5338,
+            "edge_net_per_dollar": -0.015527494024895868,
+            "quarter_kelly_return_pct": -42.69436045853894
           },
           "time-of-week": {
-            "edge_trades": 2533,
-            "edge_net_per_dollar": -0.0712218309253612,
-            "quarter_kelly_return_pct": -87.43752083345893
+            "edge_trades": 5767,
+            "edge_net_per_dollar": -0.02615141405251328,
+            "quarter_kelly_return_pct": -89.95401951438124
           },
           "btc-state": {
-            "edge_trades": 2444,
-            "edge_net_per_dollar": -0.06849604290169249,
-            "quarter_kelly_return_pct": -81.11937025923646
+            "edge_trades": 5630,
+            "edge_net_per_dollar": -0.04024785505770868,
+            "quarter_kelly_return_pct": -92.55239695327123
           }
         },
         "1c": {
@@ -506,24 +555,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 1540,
-            "edge_net_per_dollar": -0.06905051787299088,
-            "quarter_kelly_return_pct": -44.610611697649915
+            "edge_trades": 4074,
+            "edge_net_per_dollar": -0.001777586352512309,
+            "quarter_kelly_return_pct": 28.15206771330363
           },
           "markov": {
-            "edge_trades": 1842,
-            "edge_net_per_dollar": -0.09387182642499525,
-            "quarter_kelly_return_pct": -71.82101486927652
+            "edge_trades": 4512,
+            "edge_net_per_dollar": -0.04460262104803837,
+            "quarter_kelly_return_pct": -76.91298858311936
           },
           "time-of-week": {
-            "edge_trades": 2458,
-            "edge_net_per_dollar": -0.1080839105314444,
-            "quarter_kelly_return_pct": -94.26655684934036
+            "edge_trades": 5615,
+            "edge_net_per_dollar": -0.06449063286876551,
+            "quarter_kelly_return_pct": -98.6479503967529
           },
           "btc-state": {
-            "edge_trades": 2302,
-            "edge_net_per_dollar": -0.09401999973817371,
-            "quarter_kelly_return_pct": -87.87012113454495
+            "edge_trades": 5301,
+            "edge_net_per_dollar": -0.07152176942965968,
+            "quarter_kelly_return_pct": -98.01346193869571
           }
         },
         "3c": {
@@ -533,24 +582,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 836,
-            "edge_net_per_dollar": -0.09149728810854724,
-            "quarter_kelly_return_pct": -37.13839142917321
+            "edge_trades": 2387,
+            "edge_net_per_dollar": -0.02565206415034307,
+            "quarter_kelly_return_pct": -29.9398274614363
           },
           "markov": {
-            "edge_trades": 1270,
-            "edge_net_per_dollar": -0.13496291676876349,
-            "quarter_kelly_return_pct": -81.2588788845891
+            "edge_trades": 3084,
+            "edge_net_per_dollar": -0.08991873913178634,
+            "quarter_kelly_return_pct": -93.06243913305023
           },
           "time-of-week": {
-            "edge_trades": 2333,
-            "edge_net_per_dollar": -0.17182950291638285,
-            "quarter_kelly_return_pct": -98.42316999521815
+            "edge_trades": 5338,
+            "edge_net_per_dollar": -0.13468381433377055,
+            "quarter_kelly_return_pct": -99.94617203644749
           },
           "btc-state": {
-            "edge_trades": 1991,
-            "edge_net_per_dollar": -0.14447569513939384,
-            "quarter_kelly_return_pct": -95.16378468915812
+            "edge_trades": 4615,
+            "edge_net_per_dollar": -0.12883111183968288,
+            "quarter_kelly_return_pct": -99.7855978924398
           }
         }
       }
@@ -558,18 +607,19 @@
     {
       "horizon": "15m",
       "entry": "5m-to-close",
-      "n": 2609,
+      "n": 5867,
       "models": {
         "market": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.8060559601379839,
-          "brier": 0.13214317211698406,
-          "log_loss": 0.4067953843826609,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.8063746378046702,
+          "brier": 0.13035730894038033,
+          "log_loss": 0.4017362914751875,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -586,144 +636,160 @@
           }
         },
         "brownian": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.8045228056726715,
-          "brier": 0.13495880572626973,
-          "log_loss": 0.4505665762658911,
-          "brier_delta_vs_market": 0.0028156336131185274,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.8050110789159707,
+          "brier": 0.1335574385605121,
+          "log_loss": 0.4265671176031214,
+          "brier_delta_vs_market": 0.003200129621836221,
           "brier_delta_95pct_day_bootstrap": [
-            0.0006255921547634754,
-            0.005795711807136017
+            0.0007192341625920564,
+            0.006141132740591769
           ],
-          "edge_trades": 1652,
-          "edge_win_rate": 0.4364406779661017,
-          "edge_net_per_dollar": -0.12621801091417847,
-          "edge_roi": -0.12621801091417847,
+          "edge_trades": 4129,
+          "edge_win_rate": 0.46040203439089367,
+          "edge_net_per_dollar": -0.048784501593247036,
+          "edge_roi": -0.048784501593247036,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.09645269473103357,
+            0.01052508463027055
+          ],
           "kelly": {
             "full": {
-              "bets": 1652,
+              "bets": 4129,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 1652,
-              "ending_bankroll": 285.1837435237442,
-              "return_pct": -71.48162564762558,
-              "max_drawdown_pct": 74.39592379418997
+              "bets": 4129,
+              "ending_bankroll": 295.54163950590663,
+              "return_pct": -70.44583604940934,
+              "max_drawdown_pct": 87.81679189388181
             }
           }
         },
         "markov": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.8052893829053277,
-          "brier": 0.14606021274619038,
-          "log_loss": 0.45340934231111213,
-          "brier_delta_vs_market": 0.01391704062920631,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.8046701891937958,
+          "brier": 0.1443216321111689,
+          "log_loss": 0.45006371748199864,
+          "brier_delta_vs_market": 0.013964323170788578,
           "brier_delta_95pct_day_bootstrap": [
-            0.010586837587094658,
-            0.017554119195825467
+            0.011855728492871349,
+            0.016122839422246193
           ],
-          "edge_trades": 2502,
-          "edge_win_rate": 0.18145483613109512,
-          "edge_net_per_dollar": -0.18903376699744315,
-          "edge_roi": -0.18903376699744315,
+          "edge_trades": 5688,
+          "edge_win_rate": 0.1831926863572433,
+          "edge_net_per_dollar": -0.17636123610642457,
+          "edge_roi": -0.17636123610642457,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.24356783974114,
+            -0.11276059992442646
+          ],
           "kelly": {
             "full": {
-              "bets": 2502,
-              "ending_bankroll": 6.7890088480107225e-49,
+              "bets": 5688,
+              "ending_bankroll": 8.338210939429952e-118,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 2502,
-              "ending_bankroll": 4.66438114661283,
-              "return_pct": -99.53356188533871,
-              "max_drawdown_pct": 99.58599780535286
+              "bets": 5688,
+              "ending_bankroll": 0.008448428731728375,
+              "return_pct": -99.99915515712684,
+              "max_drawdown_pct": 99.99921622309631
             }
           }
         },
         "time-of-week": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.512073591414335,
-          "brier": 0.252309646646255,
-          "log_loss": 0.6978929134379999,
-          "brier_delta_vs_market": 0.12016647452927094,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.5125276972899268,
+          "brier": 0.2515084574256539,
+          "log_loss": 0.6962403375086861,
+          "brier_delta_vs_market": 0.12115114848527357,
           "brier_delta_95pct_day_bootstrap": [
-            0.11186542068428448,
-            0.12838818724630113
+            0.11539129671893615,
+            0.12658586551749176
           ],
-          "edge_trades": 2520,
-          "edge_win_rate": 0.18412698412698414,
-          "edge_net_per_dollar": -0.1880521740604159,
-          "edge_roi": -0.1880521740604159,
+          "edge_trades": 5721,
+          "edge_win_rate": 0.18685544485229855,
+          "edge_net_per_dollar": -0.17423097139004573,
+          "edge_roi": -0.17423097139004573,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.2365191966286643,
+            -0.11407588693642322
+          ],
           "kelly": {
             "full": {
-              "bets": 2520,
+              "bets": 5721,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 2520,
-              "ending_bankroll": 3.9446521308735583,
-              "return_pct": -99.60553478691264,
-              "max_drawdown_pct": 99.6846861533052
+              "bets": 5721,
+              "ending_bankroll": 0.008151552938393678,
+              "return_pct": -99.99918484470615,
+              "max_drawdown_pct": 99.99928227929936
             }
           }
         },
         "btc-state": {
-          "n": 2609,
-          "up_rate": 0.4875431199693369,
-          "accuracy": 0.8041395170563435,
-          "brier": 0.15537800212550806,
-          "log_loss": 0.4885142259114573,
-          "brier_delta_vs_market": 0.02323483000852398,
+          "n": 5867,
+          "up_rate": 0.4763933867393898,
+          "accuracy": 0.8048406340548833,
+          "brier": 0.15503326999063108,
+          "log_loss": 0.4875084536755791,
+          "brier_delta_vs_market": 0.02467596105025074,
           "brier_delta_95pct_day_bootstrap": [
-            0.01894050189770034,
-            0.0278853135780487
+            0.02167578999060571,
+            0.027913085407073226
           ],
-          "edge_trades": 2434,
-          "edge_win_rate": 0.30608052588331963,
-          "edge_net_per_dollar": -0.18927594883775847,
-          "edge_roi": -0.18927594883775847,
+          "edge_trades": 5556,
+          "edge_win_rate": 0.2973362131029518,
+          "edge_net_per_dollar": -0.19095449278727172,
+          "edge_roi": -0.19095449278727172,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.2562675278770883,
+            -0.1257402149363481
+          ],
           "kelly": {
             "full": {
-              "bets": 2434,
-              "ending_bankroll": 4.7228422025929797e-88,
+              "bets": 5556,
+              "ending_bankroll": 2.1986561860898645e-211,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 2434,
-              "ending_bankroll": 4.3098511856077035,
-              "return_pct": -99.56901488143923,
-              "max_drawdown_pct": 99.69701128193414
+              "bets": 5556,
+              "ending_bankroll": 0.004850467256767816,
+              "return_pct": -99.99951495327433,
+              "max_drawdown_pct": 99.9996460887034
             }
           }
         }
       },
       "market_favorite": {
         "flat": {
-          "bets": 2609,
-          "net_pnl": -80.97935009779484,
-          "dollars_spent": 2609.0,
-          "net_per_dollar_spent": -0.03103846305013217,
+          "bets": 5867,
+          "net_pnl": -186.9790121052945,
+          "dollars_spent": 5867.0,
+          "net_per_dollar_spent": -0.03186961174455335,
           "max_stake": 1.0,
-          "max_consecutive_losses": 3,
-          "max_drawdown_dollars": 89.72724735562036
+          "max_consecutive_losses": 4,
+          "max_drawdown_dollars": 196.972390133333
         },
         "martingale_cap_32": {
-          "bets": 2609,
-          "net_pnl": -66.35657321732138,
-          "dollars_spent": 3359.0,
-          "net_per_dollar_spent": -0.019754859546686925,
-          "max_stake": 8.0,
-          "max_consecutive_losses": 3,
-          "max_drawdown_dollars": 79.85129250304526
+          "bets": 5867,
+          "net_pnl": -188.2233712694268,
+          "dollars_spent": 7605.0,
+          "net_per_dollar_spent": -0.024749950199793137,
+          "max_stake": 16.0,
+          "max_consecutive_losses": 4,
+          "max_drawdown_dollars": 200.27548756192485
         }
       },
       "cost_sensitivity": {
@@ -734,24 +800,24 @@
             "quarter_kelly_return_pct": -0.9287005153618577
           },
           "brownian": {
-            "edge_trades": 2301,
-            "edge_net_per_dollar": -0.07082512991002719,
-            "quarter_kelly_return_pct": -72.96516163510753
+            "edge_trades": 5470,
+            "edge_net_per_dollar": -0.005273300547911427,
+            "quarter_kelly_return_pct": -28.360608768032336
           },
           "markov": {
-            "edge_trades": 2557,
-            "edge_net_per_dollar": -0.08983271135476406,
-            "quarter_kelly_return_pct": -97.20186136531062
+            "edge_trades": 5784,
+            "edge_net_per_dollar": -0.0666303323087852,
+            "quarter_kelly_return_pct": -99.92842785122087
           },
           "time-of-week": {
-            "edge_trades": 2562,
-            "edge_net_per_dollar": -0.08424312538690668,
-            "quarter_kelly_return_pct": -97.00258685214568
+            "edge_trades": 5803,
+            "edge_net_per_dollar": -0.06438896159776089,
+            "quarter_kelly_return_pct": -99.9164468470289
           },
           "btc-state": {
-            "edge_trades": 2535,
-            "edge_net_per_dollar": -0.0891519281076112,
-            "quarter_kelly_return_pct": -97.15102354080614
+            "edge_trades": 5763,
+            "edge_net_per_dollar": -0.08113553077123371,
+            "quarter_kelly_return_pct": -99.96607974970577
           }
         },
         "1c": {
@@ -761,24 +827,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 1652,
-            "edge_net_per_dollar": -0.12621801091417847,
-            "quarter_kelly_return_pct": -71.48162564762558
+            "edge_trades": 4129,
+            "edge_net_per_dollar": -0.048784501593247036,
+            "quarter_kelly_return_pct": -70.44583604940934
           },
           "markov": {
-            "edge_trades": 2502,
-            "edge_net_per_dollar": -0.18903376699744315,
-            "quarter_kelly_return_pct": -99.53356188533871
+            "edge_trades": 5688,
+            "edge_net_per_dollar": -0.17636123610642457,
+            "quarter_kelly_return_pct": -99.99915515712684
           },
           "time-of-week": {
-            "edge_trades": 2520,
-            "edge_net_per_dollar": -0.1880521740604159,
-            "quarter_kelly_return_pct": -99.60553478691264
+            "edge_trades": 5721,
+            "edge_net_per_dollar": -0.17423097139004573,
+            "quarter_kelly_return_pct": -99.99918484470615
           },
           "btc-state": {
-            "edge_trades": 2434,
-            "edge_net_per_dollar": -0.18927594883775847,
-            "quarter_kelly_return_pct": -99.56901488143923
+            "edge_trades": 5556,
+            "edge_net_per_dollar": -0.19095449278727172,
+            "quarter_kelly_return_pct": -99.99951495327433
           }
         },
         "3c": {
@@ -788,24 +854,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 873,
-            "edge_net_per_dollar": -0.1609418217215034,
-            "quarter_kelly_return_pct": -60.717068652781506
+            "edge_trades": 2384,
+            "edge_net_per_dollar": -0.0963812418482092,
+            "quarter_kelly_return_pct": -77.81896785676375
           },
           "markov": {
-            "edge_trades": 2337,
-            "edge_net_per_dollar": -0.30500963462072306,
-            "quarter_kelly_return_pct": -99.90620764587754
+            "edge_trades": 5367,
+            "edge_net_per_dollar": -0.29501265793242876,
+            "quarter_kelly_return_pct": -99.99998924324984
           },
           "time-of-week": {
-            "edge_trades": 2470,
-            "edge_net_per_dollar": -0.3064675059804981,
-            "quarter_kelly_return_pct": -99.96503020621837
+            "edge_trades": 5588,
+            "edge_net_per_dollar": -0.29065675751548203,
+            "quarter_kelly_return_pct": -99.99999704186202
           },
           "btc-state": {
-            "edge_trades": 2224,
-            "edge_net_per_dollar": -0.3104720184981786,
-            "quarter_kelly_return_pct": -99.93192565018948
+            "edge_trades": 5134,
+            "edge_net_per_dollar": -0.30994179095267055,
+            "quarter_kelly_return_pct": -99.99999384983398
           }
         }
       }
@@ -813,7 +879,7 @@
     {
       "horizon": "1h",
       "entry": "1m-to-close",
-      "n": 652,
+      "n": 821,
       "models": {
         "market": {
           "n": 167,
@@ -825,6 +891,7 @@
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -841,20 +908,24 @@
           }
         },
         "brownian": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.9693251533742331,
-          "brier": 0.02138293861232799,
-          "log_loss": 0.09483095940431967,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.9732034104750305,
+          "brier": 0.01866212353245991,
+          "log_loss": 0.08216913645470295,
           "brier_delta_vs_market": 0.0073804467339965395,
           "brier_delta_95pct_day_bootstrap": [
-            -0.0008972954392504946,
-            0.018282407039559665
+            -0.0008921400056915837,
+            0.01837606515795862
           ],
           "edge_trades": 149,
           "edge_win_rate": 0.87248322147651,
           "edge_net_per_dollar": -0.07736474841917589,
           "edge_roi": -0.07736474841917589,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.13773503697001543,
+            -0.02491991002678456
+          ],
           "kelly": {
             "full": {
               "bets": 149,
@@ -866,59 +937,67 @@
               "bets": 149,
               "ending_bankroll": 932.137208026466,
               "return_pct": -6.786279197353395,
-              "max_drawdown_pct": 7.301935584638013
+              "max_drawdown_pct": 7.30193558463802
             }
           }
         },
         "markov": {
-          "n": 125,
-          "up_rate": 0.52,
-          "accuracy": 0.96,
-          "brier": 0.2268349473582332,
-          "log_loss": 0.6467753016332878,
-          "brier_delta_vs_market": 0.2074584593582332,
+          "n": 126,
+          "up_rate": 0.5158730158730159,
+          "accuracy": 0.9523809523809523,
+          "brier": 0.22674650447663167,
+          "log_loss": 0.6465979735225874,
+          "brier_delta_vs_market": 0.20752379614329833,
           "brier_delta_95pct_day_bootstrap": [
-            0.19985985694465896,
-            0.21820430446862704
+            0.2000796100130255,
+            0.21813017420407255
           ],
-          "edge_trades": 125,
-          "edge_win_rate": 0.032,
-          "edge_net_per_dollar": -0.9084850501601023,
-          "edge_roi": -0.9084850501601023,
+          "edge_trades": 126,
+          "edge_win_rate": 0.031746031746031744,
+          "edge_net_per_dollar": -0.9092113592858158,
+          "edge_roi": -0.9092113592858158,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.9662234447682034,
+            -0.8744535061162386
+          ],
           "kelly": {
             "full": {
-              "bets": 125,
-              "ending_bankroll": 3.9645266591620617e-29,
+              "bets": 126,
+              "ending_bankroll": 2.146020137593542e-29,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 125,
-              "ending_bankroll": 322.0123964454493,
-              "return_pct": -67.79876035545507,
-              "max_drawdown_pct": 67.79876035545507
+              "bets": 126,
+              "ending_bankroll": 318.79351675743754,
+              "return_pct": -68.12064832425624,
+              "max_drawdown_pct": 68.12064832425624
             }
           }
         },
         "time-of-week": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.5030674846625767,
-          "brier": 0.2521115872649668,
-          "log_loss": 0.6974676766916139,
-          "brier_delta_vs_market": 0.2322195779773701,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.5079171741778319,
+          "brier": 0.2512595965905077,
+          "log_loss": 0.6957621700966788,
+          "brier_delta_vs_market": 0.23207665115858597,
           "brier_delta_95pct_day_bootstrap": [
-            0.22376235009088016,
-            0.2415921411881799
+            0.22356287256568402,
+            0.24126061374141522
           ],
           "edge_trades": 166,
           "edge_win_rate": 0.024096385542168676,
           "edge_net_per_dollar": -0.933555700422905,
           "edge_roi": -0.933555700422905,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.9791318510948017,
+            -0.8907177649640938
+          ],
           "kelly": {
             "full": {
               "bets": 166,
-              "ending_bankroll": 3.2883837275257815e-43,
+              "ending_bankroll": 3.4497732964069574e-43,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
@@ -931,31 +1010,35 @@
           }
         },
         "btc-state": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.9708588957055214,
-          "brier": 0.0357179855567366,
-          "log_loss": 0.17573991480098886,
-          "brier_delta_vs_market": 0.025397844213508103,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.9415347137637028,
+          "brier": 0.051232536588143016,
+          "log_loss": 0.21895311049992056,
+          "brier_delta_vs_market": 0.02539861501771808,
           "brier_delta_95pct_day_bootstrap": [
-            0.012137517392718523,
-            0.041968561971453
+            0.012035386163541691,
+            0.04220640402808212
           ],
           "edge_trades": 167,
           "edge_win_rate": 0.04790419161676647,
           "edge_net_per_dollar": -0.9326378803590177,
           "edge_roi": -0.9326378803590177,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.9819074538783725,
+            -0.8822795436011251
+          ],
           "kelly": {
             "full": {
               "bets": 167,
-              "ending_bankroll": 1.3413307162497705e-06,
-              "return_pct": -99.99999986586693,
-              "max_drawdown_pct": 99.99999989496786
+              "ending_bankroll": 1.3398921191032984e-06,
+              "return_pct": -99.9999998660108,
+              "max_drawdown_pct": 99.99999988902549
             },
             "quarter_cap_1pct": {
               "bets": 167,
-              "ending_bankroll": 216.2367852959818,
-              "return_pct": -78.37632147040182,
+              "ending_bankroll": 216.23678529598183,
+              "return_pct": -78.3763214704018,
               "max_drawdown_pct": 78.37632147040182
             }
           }
@@ -964,18 +1047,18 @@
       "market_favorite": {
         "flat": {
           "bets": 167,
-          "net_pnl": 2.109080277021402,
+          "net_pnl": 2.1090802770214014,
           "dollars_spent": 167.0,
-          "net_per_dollar_spent": 0.012629223215697018,
+          "net_per_dollar_spent": 0.012629223215697014,
           "max_stake": 1.0,
           "max_consecutive_losses": 1,
           "max_drawdown_dollars": 2.1460025535475444
         },
         "martingale_cap_32": {
           "bets": 167,
-          "net_pnl": 2.109084237025363,
+          "net_pnl": 2.1090842370253626,
           "dollars_spent": 171.0,
-          "net_per_dollar_spent": 0.012333825947516744,
+          "net_per_dollar_spent": 0.01233382594751674,
           "max_stake": 2.0,
           "max_consecutive_losses": 1,
           "max_drawdown_dollars": 2.1459995835445733
@@ -991,12 +1074,12 @@
           "brownian": {
             "edge_trades": 167,
             "edge_net_per_dollar": -0.07723822811802543,
-            "quarter_kelly_return_pct": -8.14946980433855
+            "quarter_kelly_return_pct": -8.149469804338526
           },
           "markov": {
-            "edge_trades": 125,
-            "edge_net_per_dollar": -0.9056841896142219,
-            "quarter_kelly_return_pct": -67.84542944578413
+            "edge_trades": 126,
+            "edge_net_per_dollar": -0.9064327277918869,
+            "quarter_kelly_return_pct": -68.16685273294823
           },
           "time-of-week": {
             "edge_trades": 166,
@@ -1021,9 +1104,9 @@
             "quarter_kelly_return_pct": -6.786279197353395
           },
           "markov": {
-            "edge_trades": 125,
-            "edge_net_per_dollar": -0.9084850501601023,
-            "quarter_kelly_return_pct": -67.79876035545507
+            "edge_trades": 126,
+            "edge_net_per_dollar": -0.9092113592858158,
+            "quarter_kelly_return_pct": -68.12064832425624
           },
           "time-of-week": {
             "edge_trades": 166,
@@ -1033,7 +1116,7 @@
           "btc-state": {
             "edge_trades": 167,
             "edge_net_per_dollar": -0.9326378803590177,
-            "quarter_kelly_return_pct": -78.37632147040182
+            "quarter_kelly_return_pct": -78.3763214704018
           }
         },
         "3c": {
@@ -1048,9 +1131,9 @@
             "quarter_kelly_return_pct": -4.647248684695393
           },
           "markov": {
-            "edge_trades": 124,
-            "edge_net_per_dollar": -0.91290425183923,
-            "quarter_kelly_return_pct": -68.11250361793573
+            "edge_trades": 125,
+            "edge_net_per_dollar": -0.9136010178245161,
+            "quarter_kelly_return_pct": -68.4315048375485
           },
           "time-of-week": {
             "edge_trades": 165,
@@ -1060,7 +1143,7 @@
           "btc-state": {
             "edge_trades": 165,
             "edge_net_per_dollar": -0.9337388556802044,
-            "quarter_kelly_return_pct": -75.15934763605206
+            "quarter_kelly_return_pct": -75.16583769777884
           }
         }
       }
@@ -1068,18 +1151,19 @@
     {
       "horizon": "1h",
       "entry": "5m-after-open",
-      "n": 652,
+      "n": 821,
       "models": {
         "market": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.6073619631901841,
-          "brier": 0.2281799999356388,
-          "log_loss": 0.6467337636191272,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.6187576126674786,
+          "brier": 0.22520202262538996,
+          "log_loss": 0.6406222122196019,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -1096,172 +1180,188 @@
           }
         },
         "brownian": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.6088957055214724,
-          "brier": 0.22915241941848383,
-          "log_loss": 0.6771084125906238,
-          "brier_delta_vs_market": 0.0009724194859125048,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.6236297198538368,
+          "brier": 0.22572462981309233,
+          "log_loss": 0.6641782840461514,
+          "brier_delta_vs_market": 0.0005226071901384192,
           "brier_delta_95pct_day_bootstrap": [
-            -0.0018218922296047405,
-            0.0035329653801088974
+            -0.0020554469721647097,
+            0.0026414841465351
           ],
-          "edge_trades": 393,
-          "edge_win_rate": 0.5038167938931297,
-          "edge_net_per_dollar": -0.0029770511069615872,
-          "edge_roi": -0.0029770511069615872,
+          "edge_trades": 506,
+          "edge_win_rate": 0.5098814229249012,
+          "edge_net_per_dollar": 0.00877211914714002,
+          "edge_roi": 0.00877211914714002,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.07136891767616278,
+            0.09811046708650513
+          ],
           "kelly": {
             "full": {
-              "bets": 393,
+              "bets": 506,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 393,
-              "ending_bankroll": 1051.898657876225,
-              "return_pct": 5.189865787622483,
-              "max_drawdown_pct": 15.23148066183625
+              "bets": 506,
+              "ending_bankroll": 1110.9668578692704,
+              "return_pct": 11.09668578692704,
+              "max_drawdown_pct": 15.231480661836052
             }
           }
         },
         "markov": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.5782208588957055,
-          "brier": 0.23191755532297983,
-          "log_loss": 0.6552924539622634,
-          "brier_delta_vs_market": 0.0037375553873410126,
+          "n": 725,
+          "up_rate": 0.4703448275862069,
+          "accuracy": 0.5875862068965517,
+          "brier": 0.23092555093315775,
+          "log_loss": 0.6532824818376196,
+          "brier_delta_vs_market": 0.0032415018635782327,
           "brier_delta_95pct_day_bootstrap": [
-            -0.00038533094323837263,
-            0.007672609430414182
+            -0.0008281852007275458,
+            0.007759591240335538
           ],
-          "edge_trades": 559,
-          "edge_win_rate": 0.4257602862254025,
-          "edge_net_per_dollar": -0.03743277797589214,
-          "edge_roi": -0.03743277797589214,
+          "edge_trades": 620,
+          "edge_win_rate": 0.42258064516129035,
+          "edge_net_per_dollar": -0.039490183597824996,
+          "edge_roi": -0.039490183597824996,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.12957844506156582,
+            0.04300509508971624
+          ],
           "kelly": {
             "full": {
-              "bets": 559,
-              "ending_bankroll": 4.602914112531021,
-              "return_pct": -99.5397085887469,
+              "bets": 620,
+              "ending_bankroll": 6.629742404814025,
+              "return_pct": -99.3370257595186,
               "max_drawdown_pct": 99.73685671542883
             },
             "quarter_cap_1pct": {
-              "bets": 559,
-              "ending_bankroll": 754.7236223675945,
-              "return_pct": -24.527637763240552,
-              "max_drawdown_pct": 35.84266761300365
+              "bets": 620,
+              "ending_bankroll": 748.4177630661611,
+              "return_pct": -25.158223693383885,
+              "max_drawdown_pct": 35.84266761300371
             }
           }
         },
         "time-of-week": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.5030674846625767,
-          "brier": 0.2521115872649668,
-          "log_loss": 0.6974676766916139,
-          "brier_delta_vs_market": 0.023931587329328,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.5079171741778319,
+          "brier": 0.2512595965905077,
+          "log_loss": 0.6957621700966788,
+          "brier_delta_vs_market": 0.026057573965117736,
           "brier_delta_95pct_day_bootstrap": [
-            0.014846730667304998,
-            0.03223359988346202
+            0.018483998958556555,
+            0.034521669481170636
           ],
-          "edge_trades": 597,
-          "edge_win_rate": 0.40033500837520936,
-          "edge_net_per_dollar": -0.058821466390635485,
-          "edge_roi": -0.058821466390635485,
+          "edge_trades": 757,
+          "edge_win_rate": 0.38837516512549536,
+          "edge_net_per_dollar": -0.0860667640376607,
+          "edge_roi": -0.0860667640376607,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.15710018232907458,
+            -0.01732704508510567
+          ],
           "kelly": {
             "full": {
-              "bets": 597,
-              "ending_bankroll": 6.3353911061928375e-12,
-              "return_pct": -99.99999999999936,
-              "max_drawdown_pct": 99.99999999999967
+              "bets": 757,
+              "ending_bankroll": 5.562735777380877e-17,
+              "return_pct": -100.0,
+              "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 597,
-              "ending_bankroll": 658.6594672210268,
-              "return_pct": -34.134053277897316,
-              "max_drawdown_pct": 43.61647811746015
+              "bets": 757,
+              "ending_bankroll": 495.1754879586409,
+              "return_pct": -50.48245120413591,
+              "max_drawdown_pct": 54.94252083929175
             }
           }
         },
         "btc-state": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.6058282208588958,
-          "brier": 0.23927393262693558,
-          "log_loss": 0.671684873292097,
-          "brier_delta_vs_market": 0.011093932691296769,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.6004872107186358,
+          "brier": 0.23822700081816608,
+          "log_loss": 0.6695069588492738,
+          "brier_delta_vs_market": 0.013024978192776114,
           "brier_delta_95pct_day_bootstrap": [
-            0.00399838979880037,
-            0.017877593323694898
+            0.005377842174455259,
+            0.020892470263196312
           ],
-          "edge_trades": 586,
-          "edge_win_rate": 0.4726962457337884,
-          "edge_net_per_dollar": -0.043113691075983146,
-          "edge_roi": -0.043113691075983146,
+          "edge_trades": 738,
+          "edge_win_rate": 0.4715447154471545,
+          "edge_net_per_dollar": -0.05116948121743825,
+          "edge_roi": -0.05116948121743825,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.139186590265645,
+            0.028956719745879052
+          ],
           "kelly": {
             "full": {
-              "bets": 586,
-              "ending_bankroll": 0.00010021651011552154,
-              "return_pct": -99.99998997834899,
-              "max_drawdown_pct": 99.99999664770776
+              "bets": 738,
+              "ending_bankroll": 6.607519979328343e-08,
+              "return_pct": -99.99999999339249,
+              "max_drawdown_pct": 99.9999999947075
             },
             "quarter_cap_1pct": {
-              "bets": 586,
-              "ending_bankroll": 734.2057144831955,
-              "return_pct": -26.57942855168045,
-              "max_drawdown_pct": 36.731569119082934
+              "bets": 738,
+              "ending_bankroll": 635.3118024744289,
+              "return_pct": -36.46881975255711,
+              "max_drawdown_pct": 37.45604903616198
             }
           }
         }
       },
       "market_favorite": {
         "flat": {
-          "bets": 652,
-          "net_pnl": -10.797478435253714,
-          "dollars_spent": 652.0,
-          "net_per_dollar_spent": -0.016560549747321646,
+          "bets": 821,
+          "net_pnl": -1.5513219022924152,
+          "dollars_spent": 821.0,
+          "net_per_dollar_spent": -0.0018895516471283986,
           "max_stake": 1.0,
           "max_consecutive_losses": 7,
           "max_drawdown_dollars": 22.808604198421936
         },
         "martingale_cap_32": {
-          "bets": 652,
-          "net_pnl": 11.038107923743524,
-          "dollars_spent": 1318.0,
-          "net_per_dollar_spent": 0.008374892203143797,
+          "bets": 821,
+          "net_pnl": 43.46404642617441,
+          "dollars_spent": 1598.0,
+          "net_per_dollar_spent": 0.027199027801110397,
           "max_stake": 32.0,
           "max_consecutive_losses": 7,
-          "max_drawdown_dollars": 99.35727342779546
+          "max_drawdown_dollars": 99.35727342779543
         }
       },
       "cost_sensitivity": {
         "0c": {
           "market": {
-            "edge_trades": 3,
-            "edge_net_per_dollar": -0.5004204586315043,
-            "quarter_kelly_return_pct": -0.02096191528756508
+            "edge_trades": 4,
+            "edge_net_per_dollar": -0.17686051750098108,
+            "quarter_kelly_return_pct": -0.006650474429548137
           },
           "brownian": {
-            "edge_trades": 590,
-            "edge_net_per_dollar": 0.025261911902903295,
-            "quarter_kelly_return_pct": 8.973754116387322
+            "edge_trades": 750,
+            "edge_net_per_dollar": 0.03345759362712006,
+            "quarter_kelly_return_pct": 16.116051946288714
           },
           "markov": {
-            "edge_trades": 636,
-            "edge_net_per_dollar": -0.027644589292164835,
-            "quarter_kelly_return_pct": -16.146357489788098
+            "edge_trades": 706,
+            "edge_net_per_dollar": -0.03408909650092798,
+            "quarter_kelly_return_pct": -18.867449373100122
           },
           "time-of-week": {
-            "edge_trades": 640,
-            "edge_net_per_dollar": -0.041322258096092065,
-            "quarter_kelly_return_pct": -22.978626410418435
+            "edge_trades": 807,
+            "edge_net_per_dollar": -0.06648140808560475,
+            "quarter_kelly_return_pct": -41.5833170240367
           },
           "btc-state": {
-            "edge_trades": 637,
-            "edge_net_per_dollar": -0.021355976548702606,
-            "quarter_kelly_return_pct": -15.391099317446798
+            "edge_trades": 804,
+            "edge_net_per_dollar": -0.030324005468060054,
+            "quarter_kelly_return_pct": -24.16240948911289
           }
         },
         "1c": {
@@ -1271,24 +1371,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 393,
-            "edge_net_per_dollar": -0.0029770511069615872,
-            "quarter_kelly_return_pct": 5.189865787622483
+            "edge_trades": 506,
+            "edge_net_per_dollar": 0.00877211914714002,
+            "quarter_kelly_return_pct": 11.09668578692704
           },
           "markov": {
-            "edge_trades": 559,
-            "edge_net_per_dollar": -0.03743277797589214,
-            "quarter_kelly_return_pct": -24.527637763240552
+            "edge_trades": 620,
+            "edge_net_per_dollar": -0.039490183597824996,
+            "quarter_kelly_return_pct": -25.158223693383885
           },
           "time-of-week": {
-            "edge_trades": 597,
-            "edge_net_per_dollar": -0.058821466390635485,
-            "quarter_kelly_return_pct": -34.134053277897316
+            "edge_trades": 757,
+            "edge_net_per_dollar": -0.0860667640376607,
+            "quarter_kelly_return_pct": -50.48245120413591
           },
           "btc-state": {
-            "edge_trades": 586,
-            "edge_net_per_dollar": -0.043113691075983146,
-            "quarter_kelly_return_pct": -26.57942855168045
+            "edge_trades": 738,
+            "edge_net_per_dollar": -0.05116948121743825,
+            "quarter_kelly_return_pct": -36.46881975255711
           }
         },
         "3c": {
@@ -1298,24 +1398,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 141,
-            "edge_net_per_dollar": -0.03439160637139607,
-            "quarter_kelly_return_pct": -3.617735703577485
+            "edge_trades": 180,
+            "edge_net_per_dollar": 0.007021428048835611,
+            "quarter_kelly_return_pct": -3.932721459172306
           },
           "markov": {
-            "edge_trades": 399,
-            "edge_net_per_dollar": -0.09340497552270391,
-            "quarter_kelly_return_pct": -23.155268791902518
+            "edge_trades": 441,
+            "edge_net_per_dollar": -0.08183877831455479,
+            "quarter_kelly_return_pct": -19.365913851885164
           },
           "time-of-week": {
-            "edge_trades": 530,
-            "edge_net_per_dollar": -0.11704877421291436,
-            "quarter_kelly_return_pct": -44.64451182794683
+            "edge_trades": 674,
+            "edge_net_per_dollar": -0.14486258208128794,
+            "quarter_kelly_return_pct": -58.676038975648545
           },
           "btc-state": {
-            "edge_trades": 485,
-            "edge_net_per_dollar": -0.09435886837741689,
-            "quarter_kelly_return_pct": -36.12519313016418
+            "edge_trades": 621,
+            "edge_net_per_dollar": -0.1017326964467103,
+            "quarter_kelly_return_pct": -44.92091022264856
           }
         }
       }
@@ -1323,18 +1423,19 @@
     {
       "horizon": "1h",
       "entry": "5m-to-close",
-      "n": 652,
+      "n": 821,
       "models": {
         "market": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.9171779141104295,
-          "brier": 0.06085527762696201,
-          "log_loss": 0.19244262106896068,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.9147381242387332,
+          "brier": 0.06186070860265436,
+          "log_loss": 0.19844825142703662,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -1351,144 +1452,160 @@
           }
         },
         "brownian": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.9156441717791411,
-          "brier": 0.06297109218598301,
-          "log_loss": 0.22819741463958856,
-          "brier_delta_vs_market": 0.0021158145620884944,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.9147381242387332,
+          "brier": 0.06325778899889085,
+          "log_loss": 0.22432877090395648,
+          "brier_delta_vs_market": 0.0013970803986725446,
           "brier_delta_95pct_day_bootstrap": [
-            -0.0011222777860549502,
-            0.006358779886788059
+            -0.0012474425707428786,
+            0.005016579587397319
           ],
-          "edge_trades": 373,
-          "edge_win_rate": 0.4959785522788204,
-          "edge_net_per_dollar": -0.09886804468283343,
-          "edge_roi": -0.09886804468283343,
+          "edge_trades": 468,
+          "edge_win_rate": 0.5064102564102564,
+          "edge_net_per_dollar": 0.07989280337103961,
+          "edge_roi": 0.07989280337103961,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.16975808563645947,
+            0.39189520344556317
+          ],
           "kelly": {
             "full": {
-              "bets": 373,
+              "bets": 468,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 373,
-              "ending_bankroll": 850.3822672544626,
-              "return_pct": -14.961773274553735,
-              "max_drawdown_pct": 20.41904915170387
+              "bets": 468,
+              "ending_bankroll": 1074.409417674853,
+              "return_pct": 7.4409417674853096,
+              "max_drawdown_pct": 20.41904915170394
             }
           }
         },
         "markov": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.906441717791411,
-          "brier": 0.172993225377494,
-          "log_loss": 0.5362861130433829,
-          "brier_delta_vs_market": 0.112137947750532,
+          "n": 725,
+          "up_rate": 0.4703448275862069,
+          "accuracy": 0.9048275862068965,
+          "brier": 0.17405665304026277,
+          "log_loss": 0.5384819452038311,
+          "brier_delta_vs_market": 0.11168100543642934,
           "brier_delta_95pct_day_bootstrap": [
-            0.10248040839861099,
-            0.12151299468829621
+            0.10186712330710535,
+            0.12105773630487822
           ],
-          "edge_trades": 651,
-          "edge_win_rate": 0.08141321044546851,
-          "edge_net_per_dollar": -0.5718556131682383,
-          "edge_roi": -0.5718556131682383,
+          "edge_trades": 724,
+          "edge_win_rate": 0.08287292817679558,
+          "edge_net_per_dollar": -0.47297157805349055,
+          "edge_roi": -0.47297157805349055,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.6673671621294487,
+            -0.21978206907184614
+          ],
           "kelly": {
             "full": {
-              "bets": 651,
-              "ending_bankroll": 1.7504209576992735e-93,
+              "bets": 724,
+              "ending_bankroll": 1.130756893030958e-102,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 651,
-              "ending_bankroll": 21.81130795887592,
-              "return_pct": -97.81886920411242,
-              "max_drawdown_pct": 98.01744828620762
+              "bets": 724,
+              "ending_bankroll": 24.997796366468286,
+              "return_pct": -97.50022036335318,
+              "max_drawdown_pct": 98.16546297687427
             }
           }
         },
         "time-of-week": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.5030674846625767,
-          "brier": 0.2521115872649668,
-          "log_loss": 0.6974676766916139,
-          "brier_delta_vs_market": 0.1912563096380048,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.5079171741778319,
+          "brier": 0.2512595965905077,
+          "log_loss": 0.6957621700966788,
+          "brier_delta_vs_market": 0.18939888798785334,
           "brier_delta_95pct_day_bootstrap": [
-            0.17720470370587466,
-            0.20415496112391973
+            0.1774991599914108,
+            0.20129775257039356
           ],
-          "edge_trades": 649,
-          "edge_win_rate": 0.09244992295839753,
-          "edge_net_per_dollar": -0.5514807322259471,
-          "edge_roi": -0.5514807322259471,
+          "edge_trades": 816,
+          "edge_win_rate": 0.09068627450980392,
+          "edge_net_per_dollar": -0.4839323212228825,
+          "edge_roi": -0.4839323212228825,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.6746414520278577,
+            -0.2871329871420379
+          ],
           "kelly": {
             "full": {
-              "bets": 649,
-              "ending_bankroll": 2.80079699710765e-139,
+              "bets": 816,
+              "ending_bankroll": 1.2997555764614033e-173,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 649,
-              "ending_bankroll": 24.07181640155159,
-              "return_pct": -97.59281835984484,
-              "max_drawdown_pct": 97.8367526319444
+              "bets": 816,
+              "ending_bankroll": 14.002360013530053,
+              "return_pct": -98.59976399864699,
+              "max_drawdown_pct": 98.68229070844346
             }
           }
         },
         "btc-state": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.9171779141104295,
-          "brier": 0.08317427420717173,
-          "log_loss": 0.3126828003611427,
-          "brier_delta_vs_market": 0.022318996580209728,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.8891595615103532,
+          "brier": 0.09778361586623176,
+          "log_loss": 0.34865160620114577,
+          "brier_delta_vs_market": 0.0359229072635774,
           "brier_delta_95pct_day_bootstrap": [
-            0.013854417090991866,
-            0.03053989794166074
+            0.02305450601477784,
+            0.05290988859813861
           ],
-          "edge_trades": 640,
-          "edge_win_rate": 0.1484375,
-          "edge_net_per_dollar": -0.5855654160002102,
-          "edge_roi": -0.5855654160002102,
+          "edge_trades": 807,
+          "edge_win_rate": 0.1412639405204461,
+          "edge_net_per_dollar": -0.5051196355697222,
+          "edge_roi": -0.5051196355697222,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.7015877488458175,
+            -0.31097745899571705
+          ],
           "kelly": {
             "full": {
-              "bets": 640,
-              "ending_bankroll": 3.9236105938578875e-30,
+              "bets": 807,
+              "ending_bankroll": 1.042396012266986e-49,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 640,
-              "ending_bankroll": 20.67428621761697,
-              "return_pct": -97.9325713782383,
-              "max_drawdown_pct": 98.13322909983957
+              "bets": 807,
+              "ending_bankroll": 12.521189513016415,
+              "return_pct": -98.74788104869836,
+              "max_drawdown_pct": 98.80526065318281
             }
           }
         }
       },
       "market_favorite": {
         "flat": {
-          "bets": 652,
-          "net_pnl": -0.7280931582193775,
-          "dollars_spent": 652.0,
-          "net_per_dollar_spent": -0.0011167072978824808,
+          "bets": 821,
+          "net_pnl": -2.883543088965318,
+          "dollars_spent": 821.0,
+          "net_per_dollar_spent": -0.00351223275148029,
           "max_stake": 1.0,
           "max_consecutive_losses": 2,
-          "max_drawdown_dollars": 6.926867193442519
+          "max_drawdown_dollars": 8.061605505377631
         },
         "martingale_cap_32": {
-          "bets": 652,
-          "net_pnl": -0.5233243343411813,
-          "dollars_spent": 714.0,
-          "net_per_dollar_spent": -0.0007329472469764444,
+          "bets": 821,
+          "net_pnl": -2.9506805908724107,
+          "dollars_spent": 901.0,
+          "net_per_dollar_spent": -0.0032748952173944626,
           "max_stake": 4.0,
           "max_consecutive_losses": 2,
-          "max_drawdown_dollars": 7.237712200957008
+          "max_drawdown_dollars": 8.311033816333602
         }
       },
       "cost_sensitivity": {
@@ -1499,24 +1616,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 644,
-            "edge_net_per_dollar": -0.0853569318177116,
-            "quarter_kelly_return_pct": -10.017824221037031
+            "edge_trades": 812,
+            "edge_net_per_dollar": 0.17089567083591908,
+            "quarter_kelly_return_pct": 105.31009855316715
           },
           "markov": {
-            "edge_trades": 652,
-            "edge_net_per_dollar": -0.5102482570904927,
-            "quarter_kelly_return_pct": -97.07155335825172
+            "edge_trades": 725,
+            "edge_net_per_dollar": -0.22748524658292835,
+            "quarter_kelly_return_pct": -93.6835985407102
           },
           "time-of-week": {
-            "edge_trades": 652,
-            "edge_net_per_dollar": -0.48839090834493804,
-            "quarter_kelly_return_pct": -96.66243623006507
+            "edge_trades": 821,
+            "edge_net_per_dollar": -0.2655149026627303,
+            "quarter_kelly_return_pct": -96.30606128117618
           },
           "btc-state": {
-            "edge_trades": 652,
-            "edge_net_per_dollar": -0.5194068505797269,
-            "quarter_kelly_return_pct": -97.27790317311599
+            "edge_trades": 820,
+            "edge_net_per_dollar": -0.28238841583832813,
+            "quarter_kelly_return_pct": -96.84652827239137
           }
         },
         "1c": {
@@ -1526,24 +1643,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 373,
-            "edge_net_per_dollar": -0.09886804468283343,
-            "quarter_kelly_return_pct": -14.961773274553735
+            "edge_trades": 468,
+            "edge_net_per_dollar": 0.07989280337103961,
+            "quarter_kelly_return_pct": 7.4409417674853096
           },
           "markov": {
-            "edge_trades": 651,
-            "edge_net_per_dollar": -0.5718556131682383,
-            "quarter_kelly_return_pct": -97.81886920411242
+            "edge_trades": 724,
+            "edge_net_per_dollar": -0.47297157805349055,
+            "quarter_kelly_return_pct": -97.50022036335318
           },
           "time-of-week": {
-            "edge_trades": 649,
-            "edge_net_per_dollar": -0.5514807322259471,
-            "quarter_kelly_return_pct": -97.59281835984484
+            "edge_trades": 816,
+            "edge_net_per_dollar": -0.4839323212228825,
+            "quarter_kelly_return_pct": -98.59976399864699
           },
           "btc-state": {
-            "edge_trades": 640,
-            "edge_net_per_dollar": -0.5855654160002102,
-            "quarter_kelly_return_pct": -97.9325713782383
+            "edge_trades": 807,
+            "edge_net_per_dollar": -0.5051196355697222,
+            "quarter_kelly_return_pct": -98.74788104869836
           }
         },
         "3c": {
@@ -1553,24 +1670,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 263,
-            "edge_net_per_dollar": -0.12931770960444158,
-            "quarter_kelly_return_pct": -13.345860137167199
+            "edge_trades": 326,
+            "edge_net_per_dollar": -0.07174421254151285,
+            "quarter_kelly_return_pct": -15.194239552878797
           },
           "markov": {
-            "edge_trades": 637,
-            "edge_net_per_dollar": -0.6427024887824824,
-            "quarter_kelly_return_pct": -98.47471724028794
+            "edge_trades": 709,
+            "edge_net_per_dollar": -0.5971307031695978,
+            "quarter_kelly_return_pct": -98.73341253244156
           },
           "time-of-week": {
-            "edge_trades": 643,
-            "edge_net_per_dollar": -0.6307972857198072,
-            "quarter_kelly_return_pct": -98.4121462753716
+            "edge_trades": 804,
+            "edge_net_per_dollar": -0.6051702675224121,
+            "quarter_kelly_return_pct": -99.33157865240908
           },
           "btc-state": {
-            "edge_trades": 620,
-            "edge_net_per_dollar": -0.6605232731594224,
-            "quarter_kelly_return_pct": -98.41856235130957
+            "edge_trades": 786,
+            "edge_net_per_dollar": -0.6216824569333507,
+            "quarter_kelly_return_pct": -99.31516336245018
           }
         }
       }
@@ -1578,18 +1695,19 @@
     {
       "horizon": "1h",
       "entry": "midpoint",
-      "n": 652,
+      "n": 821,
       "models": {
         "market": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.7346625766871165,
-          "brier": 0.16728508496221756,
-          "log_loss": 0.4966823078887004,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.7332521315468941,
+          "brier": 0.16883512959240662,
+          "log_loss": 0.5004077349348632,
           "edge_trades": 0,
           "edge_win_rate": null,
           "edge_net_per_dollar": null,
           "edge_roi": null,
+          "edge_net_per_dollar_95pct_day_bootstrap": null,
           "kelly": {
             "full": {
               "bets": 0,
@@ -1606,144 +1724,160 @@
           }
         },
         "brownian": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.7423312883435583,
-          "brier": 0.17172187229718905,
-          "log_loss": 0.5698084628892591,
-          "brier_delta_vs_market": 0.004436787341106471,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.7393422655298416,
+          "brier": 0.1725599124290737,
+          "log_loss": 0.5593109792182648,
+          "brier_delta_vs_market": 0.0037247828415391906,
           "brier_delta_95pct_day_bootstrap": [
-            6.079489954644612e-05,
-            0.010506115558324564
+            -0.00021712210301383099,
+            0.008833188241849203
           ],
-          "edge_trades": 459,
-          "edge_win_rate": 0.4400871459694989,
-          "edge_net_per_dollar": -0.12881583587111228,
-          "edge_roi": -0.12881583587111228,
+          "edge_trades": 585,
+          "edge_win_rate": 0.4495726495726496,
+          "edge_net_per_dollar": -0.08774336342665152,
+          "edge_roi": -0.08774336342665152,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.21616013271293075,
+            0.040749231840928477
+          ],
           "kelly": {
             "full": {
-              "bets": 459,
+              "bets": 585,
               "ending_bankroll": 0.0,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 459,
-              "ending_bankroll": 635.018324209972,
-              "return_pct": -36.4981675790028,
-              "max_drawdown_pct": 42.88816372574294
+              "bets": 585,
+              "ending_bankroll": 686.6459721230539,
+              "return_pct": -31.335402787694612,
+              "max_drawdown_pct": 42.88816372574302
             }
           }
         },
         "markov": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.7530674846625767,
-          "brier": 0.17679969512586022,
-          "log_loss": 0.5296391139142779,
-          "brier_delta_vs_market": 0.009514610163642663,
+          "n": 725,
+          "up_rate": 0.4703448275862069,
+          "accuracy": 0.7503448275862069,
+          "brier": 0.17804396887594098,
+          "log_loss": 0.5323936292686362,
+          "brier_delta_vs_market": 0.00846684074440188,
           "brier_delta_95pct_day_bootstrap": [
-            0.001730087299054669,
-            0.01612004741474985
+            0.0016153529028352879,
+            0.014170053338890234
           ],
-          "edge_trades": 628,
-          "edge_win_rate": 0.25477707006369427,
-          "edge_net_per_dollar": -0.1633685862051929,
-          "edge_roi": -0.1633685862051929,
+          "edge_trades": 696,
+          "edge_win_rate": 0.2557471264367816,
+          "edge_net_per_dollar": -0.14395006960066895,
+          "edge_roi": -0.14395006960066895,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.2633529306436785,
+            -0.014537683803605424
+          ],
           "kelly": {
             "full": {
-              "bets": 628,
-              "ending_bankroll": 1.0201980447625112e-06,
-              "return_pct": -99.9999998979802,
-              "max_drawdown_pct": 99.9999998979802
+              "bets": 696,
+              "ending_bankroll": 7.690473698019063e-07,
+              "return_pct": -99.99999992309526,
+              "max_drawdown_pct": 99.99999997865584
             },
             "quarter_cap_1pct": {
-              "bets": 628,
-              "ending_bankroll": 340.4784461447389,
-              "return_pct": -65.95215538552611,
-              "max_drawdown_pct": 65.95215538552611
+              "bets": 696,
+              "ending_bankroll": 347.0295136333157,
+              "return_pct": -65.29704863666844,
+              "max_drawdown_pct": 69.51379463077603
             }
           }
         },
         "time-of-week": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.5030674846625767,
-          "brier": 0.2521115872649668,
-          "log_loss": 0.6974676766916139,
-          "brier_delta_vs_market": 0.08482650230274927,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.5079171741778319,
+          "brier": 0.2512595965905077,
+          "log_loss": 0.6957621700966788,
+          "brier_delta_vs_market": 0.08242446699810108,
           "brier_delta_95pct_day_bootstrap": [
-            0.0680195986301451,
-            0.10026267155766673
+            0.06866673913496367,
+            0.09851055334014593
           ],
-          "edge_trades": 630,
-          "edge_win_rate": 0.2714285714285714,
-          "edge_net_per_dollar": -0.1392913467391433,
-          "edge_roi": -0.1392913467391433,
+          "edge_trades": 794,
+          "edge_win_rate": 0.27204030226700254,
+          "edge_net_per_dollar": -0.117480127528693,
+          "edge_roi": -0.117480127528693,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.23818316247114849,
+            -0.005892283101035906
+          ],
           "kelly": {
             "full": {
-              "bets": 630,
-              "ending_bankroll": 2.1425110730393415e-54,
+              "bets": 794,
+              "ending_bankroll": 2.987223310810266e-67,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 630,
-              "ending_bankroll": 379.73405711142664,
-              "return_pct": -62.026594288857325,
-              "max_drawdown_pct": 62.02659428885734
+              "bets": 794,
+              "ending_bankroll": 336.3227448311623,
+              "return_pct": -66.36772551688377,
+              "max_drawdown_pct": 68.38992729787611
             }
           }
         },
         "btc-state": {
-          "n": 652,
-          "up_rate": 0.48006134969325154,
-          "accuracy": 0.7438650306748467,
-          "brier": 0.19609394785107565,
-          "log_loss": 0.5814486253383392,
-          "brier_delta_vs_market": 0.028808862888858106,
+          "n": 821,
+          "up_rate": 0.46650426309378806,
+          "accuracy": 0.7174177831912302,
+          "brier": 0.20137587804341914,
+          "log_loss": 0.5924309378254479,
+          "brier_delta_vs_market": 0.03254074845101252,
           "brier_delta_95pct_day_bootstrap": [
-            0.023017618736452326,
-            0.035000470548508196
+            0.024749540988715013,
+            0.04171568460824897
           ],
-          "edge_trades": 616,
-          "edge_win_rate": 0.32142857142857145,
-          "edge_net_per_dollar": -0.20820525103270776,
-          "edge_roi": -0.20820525103270776,
+          "edge_trades": 776,
+          "edge_win_rate": 0.31829896907216493,
+          "edge_net_per_dollar": -0.17200533774805293,
+          "edge_roi": -0.17200533774805293,
+          "edge_net_per_dollar_95pct_day_bootstrap": [
+            -0.2577567932238682,
+            -0.07515015899574731
+          ],
           "kelly": {
             "full": {
-              "bets": 616,
-              "ending_bankroll": 3.5970815570676456e-21,
+              "bets": 776,
+              "ending_bankroll": 4.541608198920027e-30,
               "return_pct": -100.0,
               "max_drawdown_pct": 100.0
             },
             "quarter_cap_1pct": {
-              "bets": 616,
-              "ending_bankroll": 259.72584167415783,
-              "return_pct": -74.02741583258421,
-              "max_drawdown_pct": 74.02741583258421
+              "bets": 776,
+              "ending_bankroll": 234.66631787171818,
+              "return_pct": -76.53336821282818,
+              "max_drawdown_pct": 78.07156608288408
             }
           }
         }
       },
       "market_favorite": {
         "flat": {
-          "bets": 652,
-          "net_pnl": -22.44169847312173,
-          "dollars_spent": 652.0,
-          "net_per_dollar_spent": -0.03441978293423578,
+          "bets": 821,
+          "net_pnl": -33.6507021356337,
+          "dollars_spent": 821.0,
+          "net_per_dollar_spent": -0.040987456925254205,
           "max_stake": 1.0,
           "max_consecutive_losses": 4,
-          "max_drawdown_dollars": 30.607012217988128
+          "max_drawdown_dollars": 39.420858209500125
         },
         "martingale_cap_32": {
-          "bets": 652,
-          "net_pnl": -21.622783728150996,
-          "dollars_spent": 995.0,
-          "net_per_dollar_spent": -0.02173144093281507,
+          "bets": 821,
+          "net_pnl": -28.32641872822881,
+          "dollars_spent": 1250.0,
+          "net_per_dollar_spent": -0.022661134982583046,
           "max_stake": 16.0,
           "max_consecutive_losses": 4,
-          "max_drawdown_dollars": 47.54649834179857
+          "max_drawdown_dollars": 48.73889659396609
         }
       },
       "cost_sensitivity": {
@@ -1754,24 +1888,24 @@
             "quarter_kelly_return_pct": 0.05785553622044137
           },
           "brownian": {
-            "edge_trades": 618,
-            "edge_net_per_dollar": -0.045492791705039455,
-            "quarter_kelly_return_pct": -34.968805321258046
+            "edge_trades": 783,
+            "edge_net_per_dollar": -0.04524526556887006,
+            "quarter_kelly_return_pct": -29.049905372438744
           },
           "markov": {
-            "edge_trades": 648,
-            "edge_net_per_dollar": -0.11369790267778587,
-            "quarter_kelly_return_pct": -58.39065569429288
+            "edge_trades": 721,
+            "edge_net_per_dollar": -0.09276408749479227,
+            "quarter_kelly_return_pct": -56.1814624864966
           },
           "time-of-week": {
-            "edge_trades": 648,
-            "edge_net_per_dollar": -0.0946810024840923,
-            "quarter_kelly_return_pct": -52.37697452597261
+            "edge_trades": 816,
+            "edge_net_per_dollar": -0.07357865583523877,
+            "quarter_kelly_return_pct": -53.63525138158338
           },
           "btc-state": {
-            "edge_trades": 647,
-            "edge_net_per_dollar": -0.14421507685714158,
-            "quarter_kelly_return_pct": -68.40574880802939
+            "edge_trades": 816,
+            "edge_net_per_dollar": -0.10602847829861313,
+            "quarter_kelly_return_pct": -68.3642029921993
           }
         },
         "1c": {
@@ -1781,24 +1915,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 459,
-            "edge_net_per_dollar": -0.12881583587111228,
-            "quarter_kelly_return_pct": -36.4981675790028
+            "edge_trades": 585,
+            "edge_net_per_dollar": -0.08774336342665152,
+            "quarter_kelly_return_pct": -31.335402787694612
           },
           "markov": {
-            "edge_trades": 628,
-            "edge_net_per_dollar": -0.1633685862051929,
-            "quarter_kelly_return_pct": -65.95215538552611
+            "edge_trades": 696,
+            "edge_net_per_dollar": -0.14395006960066895,
+            "quarter_kelly_return_pct": -65.29704863666844
           },
           "time-of-week": {
-            "edge_trades": 630,
-            "edge_net_per_dollar": -0.1392913467391433,
-            "quarter_kelly_return_pct": -62.026594288857325
+            "edge_trades": 794,
+            "edge_net_per_dollar": -0.117480127528693,
+            "quarter_kelly_return_pct": -66.36772551688377
           },
           "btc-state": {
-            "edge_trades": 616,
-            "edge_net_per_dollar": -0.20820525103270776,
-            "quarter_kelly_return_pct": -74.02741583258421
+            "edge_trades": 776,
+            "edge_net_per_dollar": -0.17200533774805293,
+            "quarter_kelly_return_pct": -76.53336821282818
           }
         },
         "3c": {
@@ -1808,24 +1942,24 @@
             "quarter_kelly_return_pct": 0.0
           },
           "brownian": {
-            "edge_trades": 241,
-            "edge_net_per_dollar": -0.17110005462742675,
-            "quarter_kelly_return_pct": -27.438372587143945
+            "edge_trades": 299,
+            "edge_net_per_dollar": -0.11581245620038391,
+            "quarter_kelly_return_pct": -24.637984270133963
           },
           "markov": {
-            "edge_trades": 561,
-            "edge_net_per_dollar": -0.24842166519638514,
-            "quarter_kelly_return_pct": -73.16830786466359
+            "edge_trades": 625,
+            "edge_net_per_dollar": -0.22839011824524783,
+            "quarter_kelly_return_pct": -74.64641405572804
           },
           "time-of-week": {
-            "edge_trades": 601,
-            "edge_net_per_dollar": -0.20531215820671214,
-            "quarter_kelly_return_pct": -73.71150562474574
+            "edge_trades": 754,
+            "edge_net_per_dollar": -0.1938310886659912,
+            "quarter_kelly_return_pct": -79.28212479864197
           },
           "btc-state": {
-            "edge_trades": 550,
-            "edge_net_per_dollar": -0.2879453381307795,
-            "quarter_kelly_return_pct": -79.79404231171469
+            "edge_trades": 703,
+            "edge_net_per_dollar": -0.2553417106459817,
+            "quarter_kelly_return_pct": -84.01714168301481
           }
         }
       }
