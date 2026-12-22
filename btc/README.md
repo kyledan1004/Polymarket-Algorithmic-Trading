@@ -58,10 +58,40 @@ A local read-only tool to monitor the current BTC 15-minute Up/Down market and e
 - Timestamped samples, source labels, and errors are saved in `samples.sqlite3`.
 - Sampling runs approximately every five seconds while the page is visible.
 
+## Current-rule walk-forward study
+
+Run `py research_backtest.py --days 56 --fast-days 7` to retrieve resolved 15-minute
+and hourly BTC Up/Down markets, paired historical outcome prices, published
+Chainlink TWAP targets/final values, and one-minute exchange candles. The script
+cross-checks each resolved winner against Gamma's published target and final price,
+then compares market-implied probability, a zero-drift Brownian model, a Markov
+price-state model, smoothed time-of-week outcomes, and a BTC-price/target state.
+The first 28 days are training-only; forecasts for each later UTC day use only
+earlier markets.
+
+Results are written to `research_report.md` and `research_results.json`. Public
+responses are cached under `.cache/crypto-research/`; that cache is ignored by Git.
+Use `--end-utc "YYYY-MM-DDTHH:00:00Z"` to freeze a historical sample endpoint and
+reproduce the same window later.
+The collector uses public endpoints only, reads no credentials, and never submits
+orders. The wider sample uses 5-minute market-price history; 1-minute market prices
+are tested only for the latest week. No second-level historical order book is
+available. Exchange spot is only a proxy for the official Chainlink TWAP feed, and
+the historical price series is not an executable ask. Simulated costs therefore
+include a configurable slippage buffer and published taker fees but cannot prove a
+real fill. The Markov chain uses the same quote interval as its forecast (5 minutes
+for the broad sample, 1 minute for late entries) and requires at least 1,000 prior
+transitions; one-minute market baselines are limited to the latest week.
+
+Kelly is evaluated only as a sizing rule applied to out-of-sample model forecasts;
+it cannot create predictive edge. The Martingale comparison changes stake size,
+not the forecast, and is included to expose the effect of loss streaks and capped
+doubling. These are exploratory paper results, not a live betting recommendation.
+
 ## Strategy backtest
 
 Open <http://127.0.0.1:8765/backtest>. Export the Kaggle notebook's `data.parquet` to CSV with `df.to_csv('/kaggle/working/market_history.csv', index=False)`, then load that CSV. The tool uses columns `t,p,outcome,event`, which match the notebook. It fetches public Coinbase 5-minute BTC-USD candles for those dates; alternatively, upload a BTC CSV with `timestamp,price` columns.
 
 The tool compares always-Up and always-Down baselines, the Polymarket quote at entry, short-horizon momentum, mean reversion, and a UTC time-of-day baseline trained only on earlier markets. Optionally upload comments with `event,createdAt,body` fields for a basic chat keyword signal; only comments posted by entry time are used. It holds out the final chronological portion. Hypothetical P&L uses the sampled quote and a $1 payout, before spread, execution failures, fees, and slippage.
 
-The notebook's sample period is from 2025, before Polymarket changed current crypto Up/Down resolution to Chainlink TWAP in August 2026. Its results are exploratory and do not establish an edge under today's rules. Public historical quote availability can be coarse for older markets.
+The Kaggle notebook's sample period is from 2025, before Polymarket changed current crypto Up/Down resolution to Chainlink TWAP in August 2026. Treat `backtest-results.md` and the browser strategy lab as legacy exploratory analysis, not evidence for the current rule. Use the current-rule walk-forward study above for the separate 2026 sample; it also does not establish a repeatable edge.
