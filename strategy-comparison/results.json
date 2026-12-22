@@ -1,0 +1,283 @@
+{
+  "as_of_utc": "2026-12-22T15:15:00+00:00",
+  "kaggle": {
+    "status": "not_downloaded",
+    "reason": "Public listing requires dataset subscription; version 4 archive is 42,575,579,775 bytes (about 42.6 GB), has CC BY-NC 4.0 terms, and kagglehub is not installed. No login, credentials, or large download was attempted.",
+    "notebook_audit": {
+      "reported_auc_is_not_pnl": true,
+      "fold_order": "The notebook sorts by market_id before minute_bar, then splits contiguous row slices; folds are not globally time-ordered across markets.",
+      "leakage_risk": "Training can include later calendar data from earlier-sorted market IDs than the validation slice. Fold early stopping also tunes against each validation fold.",
+      "execution_gap": "No fill simulation uses historical asks, full-depth queues, or measured fees/slippage; the notebook itself notes taker cost concerns."
+    }
+  },
+  "btc_strategy": {
+    "name": "BTC Brownian 1-hour / 5-minutes-to-close",
+    "trades": 472,
+    "available_days": [
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "trade_days": {
+      "2026-11-18": 11,
+      "2026-11-19": 14,
+      "2026-11-20": 14,
+      "2026-11-21": 14,
+      "2026-11-22": 14,
+      "2026-11-23": 13,
+      "2026-11-24": 14,
+      "2026-11-25": 15,
+      "2026-11-26": 15,
+      "2026-11-27": 14,
+      "2026-11-28": 18,
+      "2026-11-29": 10,
+      "2026-11-30": 15,
+      "2026-12-01": 15,
+      "2026-12-02": 16,
+      "2026-12-03": 12,
+      "2026-12-04": 15,
+      "2026-12-05": 11,
+      "2026-12-06": 13,
+      "2026-12-07": 16,
+      "2026-12-08": 16,
+      "2026-12-09": 13,
+      "2026-12-10": 17,
+      "2026-12-11": 12,
+      "2026-12-12": 13,
+      "2026-12-13": 11,
+      "2026-12-14": 10,
+      "2026-12-15": 11,
+      "2026-12-16": 16,
+      "2026-12-17": 14,
+      "2026-12-18": 9,
+      "2026-12-19": 13,
+      "2026-12-20": 14,
+      "2026-12-21": 16,
+      "2026-12-22": 8
+    },
+    "selection_note": "This was the highest post-cost BTC cell in the same 90-day exploratory sample; its result is post-hoc selected and optimistic."
+  },
+  "sports_strategy": {
+    "name": "NBA/NHL late-game favorite, quote >= 75%",
+    "trades": 50,
+    "available_games": 58,
+    "available_days": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "trade_days": {
+      "2026-12-17": 7,
+      "2026-12-18": 11,
+      "2026-12-19": 7,
+      "2026-12-20": 14,
+      "2026-12-21": 8,
+      "2026-12-16": 3
+    },
+    "selection_note": "Only games with reconstructed entry timestamps and paired historical quotes are included; this sample is from the existing 6-day pilot."
+  },
+  "btc_vs_sports": {
+    "n_days": 6,
+    "days": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "pearson_correlation": -0.1524461846624985,
+    "btc_daily_mean_roi": [
+      -0.5551382280262047,
+      -0.49892270678734757,
+      0.6831457841491929,
+      -0.4977227167913064,
+      -0.3083926164836896,
+      -0.21682287696621874
+    ],
+    "other_daily_mean_roi": [
+      0.08369385934744988,
+      0.07519890369810858,
+      0.04291565480382212,
+      0.04926351261511074,
+      -0.01993252633795738,
+      -0.061147389812821085
+    ],
+    "cointegration": {
+      "status": "not_tested",
+      "reason": "Only 6 matched days; require at least 30."
+    }
+  },
+  "weather_coverage": {
+    "tag_id": 103040,
+    "lookback_days": 30,
+    "max_events": 300,
+    "gamma_pages": 20,
+    "candidate_event_groups": 177,
+    "validated_complete_events": 6,
+    "first_close_day": "2026-12-20",
+    "last_close_day": "2026-12-21",
+    "weather_markets": 66,
+    "average_market_quote_age_seconds": 439.3333333333333,
+    "exclusions": {
+      "incomplete 5-minute quotes at common 1-hour entry": 171
+    }
+  },
+  "weather_bundle": {
+    "strategy": "Buy one Yes share in every mutually exclusive temperature range one hour before event resolution.",
+    "rule": "Event included only when rules explicitly say ranges partition the observed temperature, every child market is resolved by the frozen cutoff, and exactly one Yes outcome wins.",
+    "scenarios": {
+      "1c": {
+        "events": 6,
+        "average_yes_markets_per_event": 11,
+        "net_positive_events": 0,
+        "mean_net_pnl_per_bundle": -0.15224801041665825,
+        "mean_roi_per_dollar": -0.12646153791477266,
+        "roi_day_bootstrap_95pct": null
+      },
+      "3c": {
+        "events": 6,
+        "average_yes_markets_per_event": 11,
+        "net_positive_events": 0,
+        "mean_net_pnl_per_bundle": -0.357447177083325,
+        "mean_roi_per_dollar": -0.259282903378042,
+        "roi_day_bootstrap_95pct": null
+      }
+    },
+    "daily_roi_by_slippage": {
+      "1": {
+        "2026-12-20": -0.09628426445861765,
+        "2026-12-21": -0.14155017464285016
+      },
+      "3": {
+        "2026-12-20": -0.2357430621486765,
+        "2026-12-21": -0.2710528239927248
+      }
+    },
+    "execution_warning": "Historical last prices are not asks; a slippage buffer cannot prove executable simultaneous fills across every range."
+  },
+  "weather_favorite": {
+    "strategy": "Buy the favorite side of each Daily Temperature binary market one hour before resolution.",
+    "scenarios": {
+      "75": {
+        "trades": 66,
+        "wins": 66,
+        "mean_roi_per_dollar": 0.007699089022128178,
+        "roi_day_bootstrap_95pct": null,
+        "one_share_net_pnl": 0.46329644250060487
+      },
+      "85": {
+        "trades": 66,
+        "wins": 66,
+        "mean_roi_per_dollar": 0.007699089022128178,
+        "roi_day_bootstrap_95pct": null,
+        "one_share_net_pnl": 0.46329644250060487
+      },
+      "95": {
+        "trades": 61,
+        "wins": 61,
+        "mean_roi_per_dollar": 0.0006245397597429223,
+        "roi_day_bootstrap_95pct": null,
+        "one_share_net_pnl": 0.0367030900006049
+      }
+    },
+    "daily_roi": {
+      "75": {
+        "2026-12-20": 9.900009901825278e-07,
+        "2026-12-21": 0.011548138532697176
+      },
+      "85": {
+        "2026-12-20": 9.900009901825278e-07,
+        "2026-12-21": 0.011548138532697176
+      },
+      "95": {
+        "2026-12-20": 9.900009901825278e-07,
+        "2026-12-21": 0.000976285777500878
+      }
+    },
+    "execution_warning": "Prices are historical observations, not executable asks; threshold search is exploratory."
+  },
+  "weather_vs_btc": {
+    "n_days": 2,
+    "days": [
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "pearson_correlation": -1.0,
+    "btc_daily_mean_roi": [
+      -0.3083926164836896,
+      -0.21682287696621874
+    ],
+    "other_daily_mean_roi": [
+      -0.09628426445861765,
+      -0.14155017464285016
+    ],
+    "cointegration": {
+      "status": "not_tested",
+      "reason": "Only 2 matched days; require at least 30."
+    }
+  },
+  "weather_vs_sports": {
+    "n_days": 2,
+    "days": [
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "pearson_correlation": 1.0,
+    "btc_daily_mean_roi": [
+      -0.01993252633795738,
+      -0.061147389812821085
+    ],
+    "other_daily_mean_roi": [
+      -0.09628426445861765,
+      -0.14155017464285016
+    ],
+    "cointegration": {
+      "status": "not_tested",
+      "reason": "Only 2 matched days; require at least 30."
+    }
+  },
+  "limitations": [
+    "The sports strategy has only a 6-day pilot and the BTC/sports overlap is therefore far below a useful sample for cointegration or reliable correlation inference.",
+    "BTC Brownian 1h/5m-to-close was selected as the best cell after inspecting the same 90-day data; the comparison is exploratory and post-hoc.",
+    "The temperature bundle lost after estimated costs in all six eligible events. The favorite-side benchmark's small positive paper return is based on only six quote-complete events and cannot be generalized.",
+    "Weather ranges are dependent contracts within each event; uncertainty is clustered by calendar day and should not count each range as an independent experiment.",
+    "Data API histories are not historical order books. Simulated costs and all fills are optimistic proxies, not evidence that orders could have executed.",
+    "No model result is a betting recommendation; no orders or account funds are used."
+  ]
+}

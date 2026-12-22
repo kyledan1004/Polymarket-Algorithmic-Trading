@@ -1,0 +1,486 @@
+{
+  "as_of_utc": "2026-12-22T15:15:00+00:00",
+  "evaluation_days": 7,
+  "training_lookback_days": 28,
+  "features": [
+    "spot_gap_pct",
+    "return_5m_pct",
+    "sigma_1m_pct",
+    "remaining_minutes",
+    "above_target",
+    "lag1_up",
+    "lag2_up",
+    "up_rate_20",
+    "up_rate_100",
+    "lag_markov_probability",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "brownian_probability"
+  ],
+  "models": {
+    "spot-side": "Choose Up when Coinbase BTC spot is above the published Chainlink target at entry; otherwise Down.",
+    "brownian": "Zero-drift Brownian probability using preceding 60 one-minute Coinbase returns.",
+    "brownian-value": "Same Brownian forecast, but buy whichever side has the higher estimated after-cost value; this can oppose the forecast's majority direction.",
+    "lag-markov": "Smoothed transition probability from the prior 28 days of same-horizon Up/Down market outcomes.",
+    "logistic": "Standardized L2 logistic regression, retrained once per UTC test day on the preceding 28 days.",
+    "shallow-tree": "Depth-2 decision tree with at least 40 training examples per leaf, retrained daily.",
+    "market": "Entry-time historical Up/Down last-price ratio; calibration baseline, not a directional trading rule."
+  },
+  "horizons": {
+    "1h_last5m": {
+      "duration_seconds": 3600,
+      "entry_seconds_after_market_start": 3300,
+      "minutes_to_close": 5.0,
+      "evaluation_days": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "forecast_rows": 166,
+      "paired_quote_rows": 166,
+      "mean_quote_age_seconds": 0,
+      "spot_side_accuracy": 0.9096385542168675,
+      "market_implied_accuracy": 0.9156626506024096,
+      "outcome_persistence": {
+        "n": 166,
+        "lag1_accuracy": 0.45180722891566266,
+        "next_up_rate": 0.5180722891566265,
+        "conditional_next_up_rate": {
+          "false": {
+            "n": 81,
+            "next_up_rate": 0.5679012345679012
+          },
+          "true": {
+            "n": 85,
+            "next_up_rate": 0.47058823529411764
+          }
+        }
+      },
+      "by_slippage": {
+        "1c": {
+          "spot-side": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.09036144578313253,
+            "up_rate": 0.5180722891566265,
+            "trades": 166,
+            "trade_win_rate": 0.9096385542168675,
+            "mean_net_per_dollar": -0.02306203832874042,
+            "total_net_at_one_dollar_per_trade": -3.82829836257091,
+            "day_bootstrap_95pct": null
+          },
+          "brownian": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.0645414860748946,
+            "up_rate": 0.5180722891566265,
+            "trades": 32,
+            "trade_win_rate": 0.90625,
+            "mean_net_per_dollar": -0.05545634069885496,
+            "total_net_at_one_dollar_per_trade": -1.7746029023633587,
+            "day_bootstrap_95pct": null
+          },
+          "brownian-value": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.0645414860748946,
+            "up_rate": 0.5180722891566265,
+            "trades": 94,
+            "trade_win_rate": 0.4148936170212766,
+            "mean_net_per_dollar": -0.26863913095538466,
+            "total_net_at_one_dollar_per_trade": -25.252078309806162,
+            "day_bootstrap_95pct": null
+          },
+          "lag-markov": {
+            "n": 166,
+            "accuracy": 0.4819277108433735,
+            "brier": 0.2541376170301048,
+            "up_rate": 0.5180722891566265,
+            "trades": 92,
+            "trade_win_rate": 0.10869565217391304,
+            "mean_net_per_dollar": -0.5566654464388561,
+            "total_net_at_one_dollar_per_trade": -51.21322107237476,
+            "day_bootstrap_95pct": null
+          },
+          "logistic": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.06432062930326175,
+            "up_rate": 0.5180722891566265,
+            "trades": 32,
+            "trade_win_rate": 0.65625,
+            "mean_net_per_dollar": -0.08955700634245772,
+            "total_net_at_one_dollar_per_trade": -2.865824202958647,
+            "day_bootstrap_95pct": null
+          },
+          "shallow-tree": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.06991321608560633,
+            "up_rate": 0.5180722891566265,
+            "trades": 42,
+            "trade_win_rate": 0.7619047619047619,
+            "mean_net_per_dollar": -0.10087091899502067,
+            "total_net_at_one_dollar_per_trade": -4.236578597790868,
+            "day_bootstrap_95pct": null
+          },
+          "market": {
+            "n": 166,
+            "accuracy": 0.9156626506024096,
+            "brier": 0.0621642094143327,
+            "up_rate": 0.5180722891566265,
+            "trades": 0,
+            "trade_win_rate": null,
+            "mean_net_per_dollar": null,
+            "total_net_at_one_dollar_per_trade": 0,
+            "day_bootstrap_95pct": null
+          }
+        },
+        "3c": {
+          "spot-side": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.09036144578313253,
+            "up_rate": 0.5180722891566265,
+            "trades": 166,
+            "trade_win_rate": 0.9096385542168675,
+            "mean_net_per_dollar": -0.03282941446214768,
+            "total_net_at_one_dollar_per_trade": -5.449682800716515,
+            "day_bootstrap_95pct": null
+          },
+          "brownian": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.0645414860748946,
+            "up_rate": 0.5180722891566265,
+            "trades": 27,
+            "trade_win_rate": 0.8888888888888888,
+            "mean_net_per_dollar": -0.08110891024944446,
+            "total_net_at_one_dollar_per_trade": -2.189940576735,
+            "day_bootstrap_95pct": null
+          },
+          "brownian-value": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.0645414860748946,
+            "up_rate": 0.5180722891566265,
+            "trades": 67,
+            "trade_win_rate": 0.47761194029850745,
+            "mean_net_per_dollar": -0.18145551094928827,
+            "total_net_at_one_dollar_per_trade": -12.157519233602315,
+            "day_bootstrap_95pct": null
+          },
+          "lag-markov": {
+            "n": 166,
+            "accuracy": 0.4819277108433735,
+            "brier": 0.2541376170301048,
+            "up_rate": 0.5180722891566265,
+            "trades": 92,
+            "trade_win_rate": 0.10869565217391304,
+            "mean_net_per_dollar": -0.5956534210132989,
+            "total_net_at_one_dollar_per_trade": -54.800114733223495,
+            "day_bootstrap_95pct": null
+          },
+          "logistic": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.06432062930326175,
+            "up_rate": 0.5180722891566265,
+            "trades": 23,
+            "trade_win_rate": 0.6956521739130435,
+            "mean_net_per_dollar": -0.019426524105729936,
+            "total_net_at_one_dollar_per_trade": -0.44681005443178856,
+            "day_bootstrap_95pct": null
+          },
+          "shallow-tree": {
+            "n": 166,
+            "accuracy": 0.9096385542168675,
+            "brier": 0.06991321608560633,
+            "up_rate": 0.5180722891566265,
+            "trades": 30,
+            "trade_win_rate": 0.6666666666666666,
+            "mean_net_per_dollar": -0.17765908997361599,
+            "total_net_at_one_dollar_per_trade": -5.32977269920848,
+            "day_bootstrap_95pct": null
+          },
+          "market": {
+            "n": 166,
+            "accuracy": 0.9156626506024096,
+            "brier": 0.0621642094143327,
+            "up_rate": 0.5180722891566265,
+            "trades": 0,
+            "trade_win_rate": null,
+            "mean_net_per_dollar": null,
+            "total_net_at_one_dollar_per_trade": 0,
+            "day_bootstrap_95pct": null
+          }
+        }
+      },
+      "training_rows_min": 647,
+      "training_rows_max": 671
+    },
+    "15m_last2m": {
+      "duration_seconds": 900,
+      "entry_seconds_after_market_start": 780,
+      "minutes_to_close": 2.0,
+      "evaluation_days": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "forecast_rows": 660,
+      "paired_quote_rows": 660,
+      "mean_quote_age_seconds": 6.7272727272727275,
+      "spot_side_accuracy": 0.8893939393939394,
+      "market_implied_accuracy": 0.8909090909090909,
+      "outcome_persistence": {
+        "n": 660,
+        "lag1_accuracy": 0.49242424242424243,
+        "next_up_rate": 0.4863636363636364,
+        "conditional_next_up_rate": {
+          "false": {
+            "n": 340,
+            "next_up_rate": 0.49411764705882355
+          },
+          "true": {
+            "n": 320,
+            "next_up_rate": 0.478125
+          }
+        }
+      },
+      "by_slippage": {
+        "1c": {
+          "spot-side": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.11060606060606061,
+            "up_rate": 0.4863636363636364,
+            "trades": 660,
+            "trade_win_rate": 0.8893939393939394,
+            "mean_net_per_dollar": -0.016638448952527547,
+            "total_net_at_one_dollar_per_trade": -10.981376308668182,
+            "day_bootstrap_95pct": null
+          },
+          "brownian": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.07918606478692318,
+            "up_rate": 0.4863636363636364,
+            "trades": 150,
+            "trade_win_rate": 0.9066666666666666,
+            "mean_net_per_dollar": 0.030166303239461564,
+            "total_net_at_one_dollar_per_trade": 4.524945485919234,
+            "day_bootstrap_95pct": null
+          },
+          "brownian-value": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.07918606478692318,
+            "up_rate": 0.4863636363636364,
+            "trades": 393,
+            "trade_win_rate": 0.44529262086513993,
+            "mean_net_per_dollar": -0.06343327642506244,
+            "total_net_at_one_dollar_per_trade": -24.929277635049537,
+            "day_bootstrap_95pct": null
+          },
+          "lag-markov": {
+            "n": 660,
+            "accuracy": 0.5136363636363637,
+            "brier": 0.2498753973390023,
+            "up_rate": 0.4863636363636364,
+            "trades": 312,
+            "trade_win_rate": 0.10256410256410256,
+            "mean_net_per_dollar": -0.5354146778515447,
+            "total_net_at_one_dollar_per_trade": -167.04937948968194,
+            "day_bootstrap_95pct": null
+          },
+          "logistic": {
+            "n": 660,
+            "accuracy": 0.8878787878787879,
+            "brier": 0.08203776514775987,
+            "up_rate": 0.4863636363636364,
+            "trades": 175,
+            "trade_win_rate": 0.7085714285714285,
+            "mean_net_per_dollar": -0.03590693323925962,
+            "total_net_at_one_dollar_per_trade": -6.2837133168704336,
+            "day_bootstrap_95pct": null
+          },
+          "shallow-tree": {
+            "n": 660,
+            "accuracy": 0.8863636363636364,
+            "brier": 0.08628630966115042,
+            "up_rate": 0.4863636363636364,
+            "trades": 188,
+            "trade_win_rate": 0.7393617021276596,
+            "mean_net_per_dollar": -0.033218375199050756,
+            "total_net_at_one_dollar_per_trade": -6.2450545374215425,
+            "day_bootstrap_95pct": null
+          },
+          "market": {
+            "n": 660,
+            "accuracy": 0.8909090909090909,
+            "brier": 0.07940922940666027,
+            "up_rate": 0.4863636363636364,
+            "trades": 0,
+            "trade_win_rate": null,
+            "mean_net_per_dollar": null,
+            "total_net_at_one_dollar_per_trade": 0,
+            "day_bootstrap_95pct": null
+          }
+        },
+        "3c": {
+          "spot-side": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.11060606060606061,
+            "up_rate": 0.4863636363636364,
+            "trades": 660,
+            "trade_win_rate": 0.8893939393939394,
+            "mean_net_per_dollar": -0.028667105353094132,
+            "total_net_at_one_dollar_per_trade": -18.920289533042126,
+            "day_bootstrap_95pct": null
+          },
+          "brownian": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.07918606478692318,
+            "up_rate": 0.4863636363636364,
+            "trades": 113,
+            "trade_win_rate": 0.9203539823008849,
+            "mean_net_per_dollar": 0.023732593357136757,
+            "total_net_at_one_dollar_per_trade": 2.6817830493564534,
+            "day_bootstrap_95pct": null
+          },
+          "brownian-value": {
+            "n": 660,
+            "accuracy": 0.8893939393939394,
+            "brier": 0.07918606478692318,
+            "up_rate": 0.4863636363636364,
+            "trades": 270,
+            "trade_win_rate": 0.4962962962962963,
+            "mean_net_per_dollar": -0.061270184579513776,
+            "total_net_at_one_dollar_per_trade": -16.54294983646872,
+            "day_bootstrap_95pct": null
+          },
+          "lag-markov": {
+            "n": 660,
+            "accuracy": 0.5136363636363637,
+            "brier": 0.2498753973390023,
+            "up_rate": 0.4863636363636364,
+            "trades": 307,
+            "trade_win_rate": 0.09771986970684039,
+            "mean_net_per_dollar": -0.5933785279995211,
+            "total_net_at_one_dollar_per_trade": -182.16720809585297,
+            "day_bootstrap_95pct": null
+          },
+          "logistic": {
+            "n": 660,
+            "accuracy": 0.8878787878787879,
+            "brier": 0.08203776514775987,
+            "up_rate": 0.4863636363636364,
+            "trades": 140,
+            "trade_win_rate": 0.7214285714285714,
+            "mean_net_per_dollar": -0.023904035987079967,
+            "total_net_at_one_dollar_per_trade": -3.346565038191195,
+            "day_bootstrap_95pct": null
+          },
+          "shallow-tree": {
+            "n": 660,
+            "accuracy": 0.8863636363636364,
+            "brier": 0.08628630966115042,
+            "up_rate": 0.4863636363636364,
+            "trades": 153,
+            "trade_win_rate": 0.7320261437908496,
+            "mean_net_per_dollar": -0.03174563586536227,
+            "total_net_at_one_dollar_per_trade": -4.857082287400427,
+            "day_bootstrap_95pct": null
+          },
+          "market": {
+            "n": 660,
+            "accuracy": 0.8909090909090909,
+            "brier": 0.07940922940666027,
+            "up_rate": 0.4863636363636364,
+            "trades": 0,
+            "trade_win_rate": null,
+            "mean_net_per_dollar": null,
+            "total_net_at_one_dollar_per_trade": 0,
+            "day_bootstrap_95pct": null
+          }
+        }
+      },
+      "training_rows_min": 2676,
+      "training_rows_max": 2687
+    }
+  },
+  "limitations": [
+    "Historical Polymarket last prices are not archived asks or depth; 1c and 3c buffers are cost stresses, not verified fills.",
+    "Coinbase spot is a proxy for the official Chainlink TWAP target and settlement stream.",
+    "The 1h market family only has about five weeks of resolved coverage; 28-day training leaves a short holdout.",
+    "One-minute outcome-price history is limited to the recent week, so the 15m two-minute-entry evaluation is short.",
+    "Seven evaluation days are too few for reliable confidence intervals, platform rankings, or production-readiness claims.",
+    "Neural networks and language models are not used: this data is small, tabular, and time-dependent; greater model complexity would increase overfit risk rather than establish an edge.",
+    "No external platform account, API key, browser storage, or real-money order was accessed."
+  ],
+  "data_coverage": {
+    "requested_start_utc": "2026-09-23T15:00:00+00:00",
+    "requested_end_utc": "2026-12-22T15:00:00+00:00",
+    "requested_days": 90,
+    "fast_history_days": 7,
+    "metadata_errors": 0,
+    "price_history_errors": 0,
+    "candle_errors": 130,
+    "binance_errors": 130,
+    "coinbase_errors": 0,
+    "candle_provider": "Coinbase BTC-USD",
+    "candidate_markets": 10800,
+    "resolved_chainlink_markets": 9455,
+    "markets_15m": 8625,
+    "markets_1h": 830,
+    "market_ranges": {
+      "15m": {
+        "count": 8625,
+        "first_start_utc": "2026-09-23T15:00:00+00:00",
+        "last_start_utc": "2026-12-22T14:45:00+00:00"
+      },
+      "1h": {
+        "count": 830,
+        "first_start_utc": "2026-11-18T00:00:00+00:00",
+        "last_start_utc": "2026-12-22T14:00:00+00:00"
+      }
+    },
+    "price_history": {
+      "5m": {
+        "markets_with_up_history": 7117,
+        "markets_with_down_history": 7117,
+        "markets_with_both_sides": 7117,
+        "first_start_utc": "2026-10-18T00:00:00+00:00",
+        "last_start_utc": "2026-12-22T14:45:00+00:00"
+      },
+      "1m": {
+        "markets_with_up_history": 838,
+        "markets_with_down_history": 838,
+        "markets_with_both_sides": 838,
+        "first_start_utc": "2026-12-15T15:00:00+00:00",
+        "last_start_utc": "2026-12-22T14:45:00+00:00"
+      }
+    },
+    "one_minute_candles": 129472,
+    "exclusions": {
+      "'finalPrice'": 7,
+      "market metadata unavailable": 1336,
+      "'priceToBeat'": 2
+    }
+  }
+}
