@@ -92,6 +92,25 @@ it cannot create predictive edge. The Martingale comparison changes stake size,
 not the forecast, and is included to expose the effect of loss streaks and capped
 doubling. These are exploratory paper results, not a live betting recommendation.
 
+## Late-entry rule study
+
+Run `py entry_rule_study.py --as-of "2026-12-22T15:15:00Z" --days 90 --fast-days 7`
+to compare the spot-versus-target direction at 5 minutes before a 1-hour market
+closes and 2 minutes before a 15-minute market closes. The script tests the spot
+rule against Brownian direction-following, Brownian expected-value side selection,
+prior-outcome Markov, regularized logistic, shallow-tree, and market-implied
+baselines using a daily rolling-origin holdout. These Brownian rules are distinct:
+the value selector may buy the side opposite the forecast's majority direction.
+Fee-adjusted paper returns include 1¢ and 3¢ slippage stresses. The 15-minute
+2-minute entry depends on one-minute quote history, which is currently available
+only for the most recent week.
+
+Results are written to `entry_rule_report.md` and `entry_rule_results.json`.
+Run focused tests with `py -m unittest -v test_entry_rule_study.py`. This study
+does not create accounts or send orders to PredictMirror, PolyTrackers,
+PolySimulator, Polysandbox, or PaperMarket. The 1-hour resolved-market history
+is short, so these results cannot establish production readiness.
+
 ## Strategy backtest
 
 Open <http://127.0.0.1:8765/backtest>. Export the Kaggle notebook's `data.parquet` to CSV with `df.to_csv('/kaggle/working/market_history.csv', index=False)`, then load that CSV. The tool uses columns `t,p,outcome,event`, which match the notebook. It fetches public Coinbase 5-minute BTC-USD candles for those dates; alternatively, upload a BTC CSV with `timestamp,price` columns.
